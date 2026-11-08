@@ -1,0 +1,46 @@
+# Salidas de compilación y distribución.
+/build/
+/dist/
+/out/
+/artifacts/
+**/bin/
+**/obj/
+
+# Pruebas y cobertura.
+**/TestResults/
+**/coverage/
+*.coverage
+*.coveragexml
+
+# Herramientas y preferencias locales.
+.local/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Variables de entorno locales.
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Símbolos, registros y temporales.
+*.pdb
+*.log
+*.tmp
+*.temp
+*.bak
+*~
+
+# Historiales locales: no subir datos del portapapeles.
+*.clippo
+demo-data/
+
+# Archivos del sistema.
+.DS_Store
+Thumbs.db
+Desktop.ini
