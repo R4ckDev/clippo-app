@@ -1,5 +1,9 @@
 # Historial de cambios
 
+## 0.1.2 — 2026-11-08
+
+- Se puede arrastrar el panel desde cualquier espacio libre de la cabecera, manteniendo los botones operativos.
+
 ## 0.1.1 — 2026-11-08
 
 - El panel abre junto al mouse y ajusta su posición en los bordes del monitor.

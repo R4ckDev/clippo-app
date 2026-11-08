@@ -4,7 +4,7 @@
 
 Un portapapeles de código abierto para Windows. Abre tu historial con **Win + V**, busca lo que copias y vuelve a pegarlo desde un panel compacto que sigue el tema de Windows.
 
-**[Instalador para Windows](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.1/Clippo-v0.1.1-setup.exe)** · [Versión portátil](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.1/Clippo-v0.1.1-windows.zip) · [Contribuir](CONTRIBUTING.md)
+**[Instalador para Windows](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.2/Clippo-v0.1.2-setup.exe)** · [Versión portátil](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.2/Clippo-v0.1.2-windows.zip) · [Contribuir](CONTRIBUTING.md)
 
 ## Qué puedes hacer
 
@@ -21,7 +21,7 @@ Las imágenes se buscan por título, dimensiones, carpeta y etiquetas; no incluy
 
 ## Instalar y empezar
 
-1. Ejecuta **Clippo-v0.1.1-setup.exe** y sigue el asistente.
+1. Ejecuta **Clippo-v0.1.2-setup.exe** y sigue el asistente.
 2. Al terminar la instalación, Clippo se inicia en la bandeja del sistema.
 3. Copia texto, un enlace o una imagen y pulsa **Win + V**.
 4. Haz clic en un elemento para pegarlo en la aplicación donde estabas trabajando.
@@ -35,6 +35,7 @@ También puedes extraer el ZIP portátil en una carpeta y ejecutar `Clippo.exe`.
 | Control | Acción |
 | --- | --- |
 | **Win + V** | Abrir Clippo junto al mouse con el ajuste inicial |
+| **Arrastrar la cabecera** | Mover el panel mientras está abierto |
 | **Atajo configurable** | Elegir Win + V, Ctrl + Mayús + V, Alt + Mayús + V o Ctrl + V en Ajustes |
 | **↑ / ↓** | Elegir un elemento del historial |
 | **Enter** | Pegar el elemento seleccionado |
