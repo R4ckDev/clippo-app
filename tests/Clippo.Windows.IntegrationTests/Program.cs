@@ -197,6 +197,23 @@ internal static class Program
                 Assert(Captured.Count == count, "Self-image created a history entry");
             });
 
+            await Check("GIF file copy exposes an animated file and source URL without recapture", async () =>
+            {
+                string file = Path.Combine(Path.GetTempPath(), "clippo-integration-" + Guid.NewGuid().ToString("N") + ".gif");
+                const string url = "https://upload.wikimedia.org/example.gif";
+                try
+                {
+                    await File.WriteAllBytesAsync(file, new byte[] { 71, 73, 70, 56, 57, 97, 1, 0 });
+                    int count = Captured.Count;
+                    Assert(await PasteService.CopyFileAsync(file, url), "GIF file copy failed");
+                    var files = await ReadClipboard(() => Clipboard.GetFileDropList());
+                    Assert(files.Count == 1 && files[0] == file && Clipboard.GetText() == url, "GIF file or URL is missing");
+                    await Task.Delay(250);
+                    Assert(Captured.Count == count, "Self-copied GIF entered history");
+                }
+                finally { if (File.Exists(file)) File.Delete(file); }
+            });
+
             await Check("Invalid paste targets fail without replacing the current clipboard", async () =>
             {
                 await PasteService.CopyAsync(rich);

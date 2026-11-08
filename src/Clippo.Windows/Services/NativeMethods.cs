@@ -21,9 +21,23 @@ public static class NativeMethods
     internal const uint KeyeventfKeyup = 0x0002;
     internal const uint InputKeyboard = 1;
     internal const uint GaRoot = 2;
+    internal const uint SwpNoSize = 0x0001;
+    internal const uint SwpNoZOrder = 0x0004;
+    internal const uint SwpNoActivate = 0x0010;
     internal static readonly UIntPtr OwnInputMarker = new(0x434C4950);
 
     internal delegate IntPtr HookProc(int code, IntPtr wParam, IntPtr lParam);
+
+    [StructLayout(LayoutKind.Sequential)]
+    internal struct WindowRect
+    {
+        internal int Left;
+        internal int Top;
+        internal int Right;
+        internal int Bottom;
+        internal int Width => Right - Left;
+        internal int Height => Bottom - Top;
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct KeyboardHookData
@@ -117,6 +131,15 @@ public static class NativeMethods
 
     [DllImport("user32.dll")]
     internal static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint processId);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool GetWindowRect(IntPtr hwnd, out WindowRect rect);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool SetWindowPos(IntPtr hwnd, IntPtr insertAfter, int x, int y,
+        int width, int height, uint flags);
 
     [DllImport("user32.dll")]
     internal static extern short GetAsyncKeyState(int virtualKey);

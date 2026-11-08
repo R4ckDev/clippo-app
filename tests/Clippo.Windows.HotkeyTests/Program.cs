@@ -122,7 +122,55 @@ internal static class Program
             Assert(mask[0].Data.Keyboard.Flags == 0 && mask[1].Data.Keyboard.Flags == NativeMethods.KeyeventfKeyup);
         });
         Check("Native INPUT layout matches the current Windows architecture", () => Assert(Marshal.SizeOf<NativeMethods.Input>() == (IntPtr.Size == 8 ? 40 : 28)));
-        Console.WriteLine($"{passed} hotkey policy checks passed; {failed} failed. No keyboard input was injected.");
+        Check("Popup opens beside cursor in the middle of the screen", () => Assert(PopupPlacement.Calculate(500, 300, 0, 0, 1920, 1080, 350, 440) == (510, 310)));
+        Check("Popup flips left of cursor at the right edge", () => Assert(PopupPlacement.Calculate(1900, 300, 0, 0, 1920, 1080, 350, 440) == (1540, 310)));
+        Check("Popup flips above cursor at the bottom edge", () => Assert(PopupPlacement.Calculate(500, 1050, 0, 0, 1920, 1080, 350, 440) == (510, 600)));
+        Check("Popup stays inside a monitor with negative coordinates", () => Assert(PopupPlacement.Calculate(-1900, 20, -1920, 0, 0, 1080, 350, 440) == (-1890, 30)));
+        Check("Popup clamps to work area on a small monitor", () => Assert(PopupPlacement.Calculate(470, 390, 0, 0, 500, 500, 350, 440) == (110, 8)));
+        Check("All four selectable shortcuts parse", () =>
+        {
+            foreach (string value in new[] { "Win+V", "Ctrl+Shift+V", "Alt+Shift+V", "Ctrl+V" })
+                Assert(ShortcutGesture.TryParse(value, out var gesture) && gesture.Key == NativeMethods.VkV);
+            Assert(!ShortcutGesture.TryParse("Win+L", out _));
+        });
+        Check("Configured Win+V opens near cursor target and consumes its V-up", () =>
+        {
+            var policy = new HotkeyPolicy();
+            ShortcutGesture.TryParse("Win+V", out var gesture);
+            var result = policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, LeftWin, gesture, false, External);
+            AssertOpen(result, External);
+            Assert(policy.EvaluateConfigured(NativeMethods.VkV, false, true, false, None, null, false, External).Handled);
+        });
+        Check("Configured Ctrl+Shift+V opens panel and leaves Ctrl+V native", () =>
+        {
+            var policy = new HotkeyPolicy();
+            ShortcutGesture.TryParse("Ctrl+Shift+V", out var gesture);
+            Assert(!policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, Ctrl, gesture, false, External).Handled);
+            var result = policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, CtrlShift, gesture, false, External);
+            Assert(result.Handled && result.Action == HotkeyAction.OpenPanel && !result.MaskStartMenu);
+        });
+        Check("Configured Alt+Shift+V requires the exact modifiers", () =>
+        {
+            ShortcutGesture.TryParse("Alt+Shift+V", out var gesture);
+            var policy = new HotkeyPolicy();
+            Assert(!policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, CtrlShift, gesture, false, External).Handled);
+            Assert(policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, new(false, true, true, false, false), gesture, false, External).Action == HotkeyAction.OpenPanel);
+        });
+        Check("Configured Ctrl+V stays editable inside Clippo", () =>
+        {
+            ShortcutGesture.TryParse("Ctrl+V", out var gesture);
+            var policy = new HotkeyPolicy();
+            Assert(!policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, Ctrl, gesture, true, External).Handled);
+            Assert(policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, Ctrl, gesture, false, External).Action == HotkeyAction.OpenPanel);
+        });
+        Check("Disabled and injected configured shortcuts pass through", () =>
+        {
+            ShortcutGesture.TryParse("Win+V", out var gesture);
+            var policy = new HotkeyPolicy();
+            Assert(!policy.EvaluateConfigured(NativeMethods.VkV, true, false, false, LeftWin, null, false, External).Handled);
+            Assert(!policy.EvaluateConfigured(NativeMethods.VkV, true, false, true, LeftWin, gesture, false, External).Handled);
+        });
+        Console.WriteLine($"{passed} hotkey and popup placement checks passed; {failed} failed. No keyboard input was injected.");
         return failed == 0 ? 0 : 1;
     }
 

@@ -151,6 +151,8 @@ public sealed class ClipboardStore
         state.Settings ??= new AppSettings();
         state.Settings.MaxHistory = Math.Clamp(state.Settings.MaxHistory, 100, 10000);
         state.Settings.RetentionDays = Math.Clamp(state.Settings.RetentionDays, 7, 365);
+        if (state.Settings.Shortcut is not ("Win+V" or "Ctrl+Shift+V" or "Alt+Shift+V" or "Ctrl+V"))
+            state.Settings.Shortcut = "Win+V";
         state.Entries ??= new();
         state.Entries = state.Entries.Where(entry => entry is not null).ToList();
         foreach (var entry in state.Entries) NormalizeEntry(entry);

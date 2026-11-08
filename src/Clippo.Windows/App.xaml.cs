@@ -75,12 +75,18 @@ public partial class App : Application
         }
 
         if (IsExiting) return;
-        var migratedShortcuts = State.Settings.ShortcutSchemaVersion < 1;
-        if (migratedShortcuts)
+        var migratedShortcuts = State.Settings.ShortcutSchemaVersion < 2;
+        if (State.Settings.ShortcutSchemaVersion < 1)
         {
             State.Settings.OverrideCtrlV = false;
             State.Settings.OverrideWinV = true;
-            State.Settings.ShortcutSchemaVersion = 1;
+        }
+        if (migratedShortcuts)
+        {
+            State.Settings.ShortcutEnabled = State.Settings.OverrideWinV || State.Settings.OverrideCtrlV;
+            State.Settings.Shortcut = State.Settings.OverrideWinV ? "Win+V" :
+                State.Settings.OverrideCtrlV ? "Ctrl+V" : "Win+V";
+            State.Settings.ShortcutSchemaVersion = 2;
         }
         try { if (!IsDemo) State.Settings.StartWithWindows = StartupService.IsEnabled(); }
         catch (Exception) { }
@@ -106,7 +112,9 @@ public partial class App : Application
                     Panel.RefreshHistory();
                 };
                 monitor.Error += SetStatus;
-                keyboard = new KeyboardService(() => State.Settings.OverrideCtrlV, IsOwnWindow, () => State.Settings.OverrideWinV);
+                keyboard = new KeyboardService(() => State.Settings.ShortcutEnabled &&
+                    ShortcutGesture.TryParse(State.Settings.Shortcut, out var gesture) ? gesture : null,
+                    IsOwnWindow);
                 keyboard.PasteRequested += target => ShowPanel(target);
                 keyboard.DirectPasteRequested += async target =>
                 {
@@ -117,8 +125,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                State.Settings.OverrideCtrlV = false;
-                State.Settings.OverrideWinV = false;
+                State.Settings.ShortcutEnabled = false;
                 if (monitor == null) State.Settings.CaptureEnabled = false;
                 Notify("Clippo necesita atención", ex.Message);
                 SetStatus(ex.Message);
@@ -148,21 +155,30 @@ public partial class App : Application
         if (IsExiting) return;
         WindowsAppearance.Apply(Panel);
         PasteTarget = target != IntPtr.Zero && !IsOwnWindow(target) ? target : IntPtr.Zero;
-        if (!Panel.IsVisible)
+        var cursor = Forms.Cursor.Position;
+        var area = Forms.Screen.FromPoint(cursor).WorkingArea;
+        var scale = System.Windows.Media.VisualTreeHelper.GetDpi(Panel);
+        Panel.Width = Math.Min(350, Math.Max(330, area.Width / scale.DpiScaleX - 24));
+        Panel.Height = Math.Min(440, Math.Max(400, area.Height / scale.DpiScaleY - 24));
+        bool wasVisible = Panel.IsVisible;
+        if (!wasVisible)
         {
-            var cursor = Forms.Cursor.Position;
-            var area = Forms.Screen.FromPoint(cursor).WorkingArea;
-            var scale = System.Windows.Media.VisualTreeHelper.GetDpi(Panel);
-            var availableWidth = area.Width / scale.DpiScaleX;
-            var availableHeight = area.Height / scale.DpiScaleY;
-            Panel.Width = Math.Min(350, availableWidth - 24);
-            Panel.Height = Math.Min(440, availableHeight - 24);
-            Panel.Left = area.Left / scale.DpiScaleX + Math.Max(12, availableWidth - Panel.Width - 12);
-            Panel.Top = area.Top / scale.DpiScaleY + Math.Max(12, availableHeight - Panel.Height - 12);
+            Panel.Opacity = 0;
             Panel.Show();
         }
         Panel.WindowState = WindowState.Normal;
         NativeMethods.ShowWindow(windowHandle, 5);
+        // Win32 coordinates are physical pixels. WPF Left/Top are DIPs and can be
+        // wrong on a second monitor with another scale, so position the HWND.
+        for (int attempt = 0; attempt < 2; attempt++)
+        {
+            if (!NativeMethods.GetWindowRect(windowHandle, out var rect)) break;
+            var placement = PopupPlacement.Calculate(cursor.X, cursor.Y,
+                area.Left, area.Top, area.Right, area.Bottom, rect.Width, rect.Height);
+            if (!NativeMethods.SetWindowPos(windowHandle, IntPtr.Zero, placement.X, placement.Y, 0, 0,
+                    NativeMethods.SwpNoSize | NativeMethods.SwpNoZOrder | NativeMethods.SwpNoActivate)) break;
+        }
+        if (!wasVisible) Panel.Opacity = 1;
         Panel.Topmost = true;
         Panel.Activate();
         NativeMethods.SetForegroundWindow(windowHandle);
@@ -172,6 +188,7 @@ public partial class App : Application
 
     public void HidePanel()
     {
+        Panel.OnPanelHidden();
         Panel.Hide();
         Flush();
     }
@@ -225,7 +242,7 @@ public partial class App : Application
         menu.Items.Add("Ajustes", null, (_, _) => ShowPanel(settings: true));
         menu.Items.Add(new Forms.ToolStripSeparator());
         captureMenu = new Forms.ToolStripMenuItem("Capturar portapapeles", null, (_, _) => SetCapture(!State.Settings.CaptureEnabled));
-        shortcutMenu = new Forms.ToolStripMenuItem("Usar Win + V", null, (_, _) => { State.Settings.OverrideWinV = !State.Settings.OverrideWinV; SettingsChanged(); });
+        shortcutMenu = new Forms.ToolStripMenuItem("Atajo de Clippo", null, (_, _) => { State.Settings.ShortcutEnabled = !State.Settings.ShortcutEnabled; SettingsChanged(); });
         menu.Items.Add(captureMenu);
         menu.Items.Add(shortcutMenu);
         menu.Items.Add(new Forms.ToolStripSeparator());
@@ -237,7 +254,11 @@ public partial class App : Application
     private void UpdateTray()
     {
         if (captureMenu != null) captureMenu.Checked = State.Settings.CaptureEnabled;
-        if (shortcutMenu != null) shortcutMenu.Checked = State.Settings.OverrideWinV;
+        if (shortcutMenu != null)
+        {
+            shortcutMenu.Text = "Atajo: " + State.Settings.Shortcut.Replace("+", " + ");
+            shortcutMenu.Checked = State.Settings.ShortcutEnabled;
+        }
         if (tray != null) tray.Text = IsDemo ? "Clippo · Demostración" : State.Settings.CaptureEnabled ? "Clippo · Captura activa" : "Clippo · Captura pausada";
     }
 

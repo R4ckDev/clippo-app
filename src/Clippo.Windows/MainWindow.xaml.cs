@@ -4,12 +4,14 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using Clippo.Models;
 using Clippo.Services;
 
@@ -25,11 +27,20 @@ public partial class MainWindow : Window
     private bool busy;
     private bool ready;
     private bool previewReady;
+    private readonly DispatcherTimer searchTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
+    private CancellationTokenSource? gifSearchCancellation;
 
     public MainWindow(App app)
     {
         this.app = app;
         InitializeComponent();
+        searchTimer.Tick += (_, _) =>
+        {
+            searchTimer.Stop();
+            if (filter == "Gif") _ = SearchGifsAsync();
+            else if (filter is "Emoji" or "Symbol") RefreshPicker();
+            else RefreshHistory();
+        };
         ready = true;
         RefreshFolders();
         RefreshStatus();
@@ -37,22 +48,23 @@ public partial class MainWindow : Window
 
     public void Open(bool settings)
     {
+        CloseImagePreview();
         if (settings) ShowSettings();
         else
         {
             HistoryView.Visibility = Visibility.Visible;
             SettingsView.Visibility = Visibility.Collapsed;
             EditView.Visibility = Visibility.Collapsed;
-            SearchBox.Clear();
-            RefreshHistory();
-            SearchBox.Focus();
+            SetSearchExpanded(false);
+            SwitchMode();
+            if (filter is not ("Emoji" or "Symbol" or "Gif")) HistoryList.Focus();
             if (app.PasteTarget == IntPtr.Zero) ShowStatus("Haz clic para copiar");
         }
     }
 
     public void RefreshHistory()
     {
-        if (!ready) return;
+        if (!ready || filter is "Emoji" or "Symbol" or "Gif") return;
         var id = selected?.Id;
         var folder = FolderFilter.SelectedItem as string;
         var entries = app.State.Entries.Where(entry =>
@@ -132,21 +144,198 @@ public partial class MainWindow : Window
         StatusLabel.Text = app.IsDemo ? "Demostración · Sin captura" : !app.CanSave ? "Historial no disponible" : app.State.Settings.CaptureEnabled ? "Captura activa" : "Captura pausada";
         PauseButton.Content = new SymbolIcon { Kind = app.State.Settings.CaptureEnabled ? "Pause" : "Play" };
         PauseButton.ToolTip = app.State.Settings.CaptureEnabled ? "Pausar captura" : "Reanudar captura";
-        ShortcutLabel.Text = app.State.Settings.OverrideWinV ? "Win + V" : "Bandeja";
+        ShortcutLabel.Text = app.State.Settings.ShortcutEnabled ?
+            app.State.Settings.Shortcut.Replace("+", " + ") : "Bandeja";
     }
 
     public void ShowStatus(string message) { if (ready) StatusLabel.Text = message; }
+
+    private void SetSearchExpanded(bool expanded)
+    {
+        SearchRow.Height = new GridLength(expanded ? 31 : 0);
+        SearchBar.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
+        if (expanded)
+        {
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+        }
+        else
+        {
+            if (SearchBox.Text.Length > 0) SearchBox.Clear();
+            HistoryList.Focus();
+        }
+    }
+
+    private void SearchToggle_Click(object sender, RoutedEventArgs e)
+    {
+        bool expanded = SearchBar.Visibility == Visibility.Visible && HistoryView.Visibility == Visibility.Visible;
+        if (HistoryView.Visibility != Visibility.Visible) Open(false);
+        SetSearchExpanded(!expanded);
+    }
 
     private void Search_Changed(object sender, TextChangedEventArgs e)
     {
         if (!ready) return;
         SearchPlaceholder.Visibility = SearchBox.Text.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        RefreshHistory();
+        searchTimer.Stop();
+        if (filter == "Gif") gifSearchCancellation?.Cancel();
+        searchTimer.Start();
     }
     private void Filter_Changed(object sender, RoutedEventArgs e)
     {
         if (sender is RadioButton button) filter = button.Tag as string ?? "All";
-        if (ready) RefreshHistory();
+        if (!ready) return;
+        SetSearchExpanded(false);
+        SwitchMode();
+    }
+
+    private void SwitchMode()
+    {
+        bool picker = filter is "Emoji" or "Symbol";
+        bool gifs = filter == "Gif";
+        HistoryHeader.Visibility = HistoryContent.Visibility = picker || gifs ? Visibility.Collapsed : Visibility.Visible;
+        PickerView.Visibility = picker ? Visibility.Visible : Visibility.Collapsed;
+        GifView.Visibility = gifs ? Visibility.Visible : Visibility.Collapsed;
+        gifSearchCancellation?.Cancel();
+        SearchPlaceholder.Text = gifs ? "Buscar GIF en Wikimedia Commons" : picker ?
+            "Buscar emojis o símbolos" : "Buscar en el historial";
+        SearchButton.ToolTip = SearchPlaceholder.Text;
+        if (picker)
+        {
+            updating = true;
+            var items = filter == "Emoji" ? PickerCatalog.Emojis : PickerCatalog.Symbols;
+            PickerCategory.ItemsSource = PickerCatalog.Groups(items);
+            PickerCategory.SelectedIndex = 0;
+            updating = false;
+            PickerSource.Text = filter == "Emoji" ? "Unicode Emoji 18.0 · CLDR 49" : "Símbolos · Unicode CLDR 49";
+            RefreshPicker();
+        }
+        else if (gifs)
+        {
+            GifList.ItemsSource = null;
+            GifStatus.Text = "Pulsa la lupa para buscar GIF";
+        }
+        else RefreshHistory();
+    }
+
+    private void PickerCategory_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (ready && !updating) RefreshPicker();
+    }
+
+    private void RefreshPicker()
+    {
+        if (filter is not ("Emoji" or "Symbol")) return;
+        var items = filter == "Emoji" ? PickerCatalog.Emojis : PickerCatalog.Symbols;
+        PickerList.ItemsSource = PickerCatalog.Rows(items, PickerCategory.SelectedItem as string, SearchBox.Text);
+    }
+
+    private async void PickerItem_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: PickerItem item }) return;
+        var entry = new ClipboardEntry { Kind = ClipKind.Text, Text = item.Glyph };
+        if (app.PasteTarget == IntPtr.Zero)
+        {
+            ShowStatus(await PasteService.CopyAsync(entry) ? "Copiado para pegar." : "No se pudo copiar.");
+        }
+        else
+        {
+            var target = app.PasteTarget;
+            app.HidePanel();
+            if (!await PasteService.PasteAsync(entry, target))
+            {
+                app.ShowPanel(target);
+                ShowStatus(await PasteService.CopyAsync(entry) ? "No se pudo pegar; quedó copiado." : "No se pudo copiar ni pegar.");
+            }
+        }
+        e.Handled = true;
+    }
+
+    private async Task SearchGifsAsync()
+    {
+        if (filter != "Gif") return;
+        string query = SearchBox.Text.Trim();
+        gifSearchCancellation?.Cancel();
+        GifList.ItemsSource = null;
+        if (query.Length == 0) { GifStatus.Text = "Pulsa la lupa para buscar GIF"; return; }
+        var cancellation = new CancellationTokenSource();
+        gifSearchCancellation = cancellation;
+        GifStatus.Text = "Buscando GIF…";
+        try
+        {
+            var results = await WikimediaGifService.SearchAsync(query, cancellation.Token);
+            if (cancellation.IsCancellationRequested || filter != "Gif" || SearchBox.Text.Trim() != query) return;
+            GifList.ItemsSource = results;
+            GifStatus.Text = results.Count == 0 ? "No se encontraron GIF" : $"GIF encontrados: {results.Count}";
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or System.Text.Json.JsonException or IOException or InvalidOperationException)
+        {
+            if (!cancellation.IsCancellationRequested) GifStatus.Text = "No se pudo buscar. Comprueba tu conexión.";
+        }
+        finally
+        {
+            if (ReferenceEquals(gifSearchCancellation, cancellation)) gifSearchCancellation = null;
+            cancellation.Dispose();
+        }
+    }
+
+    private async void UseGif_Click(object sender, RoutedEventArgs e)
+    {
+        if (busy || sender is not Button { Tag: GifResult gif }) return;
+        busy = true;
+        GifStatus.Text = "Descargando GIF…";
+        try
+        {
+            string file = await WikimediaGifService.DownloadAsync(gif, CancellationToken.None);
+            if (!await PasteService.CopyFileAsync(file, gif.MediaUrl)) throw new IOException("No se pudo copiar el GIF.");
+            GifStatus.Text = "GIF animado listo para pegar";
+            if (app.PasteTarget != IntPtr.Zero)
+            {
+                var target = app.PasteTarget;
+                app.HidePanel();
+                if (!await PasteService.PasteCurrentAsync(target))
+                {
+                    app.ShowPanel(target);
+                    ShowStatus("El GIF está copiado. Pégalo manualmente en la aplicación de destino.");
+                }
+            }
+        }
+        catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or IOException or InvalidDataException or TaskCanceledException)
+        {
+            var link = new ClipboardEntry { Kind = ClipKind.Link, Text = gif.MediaUrl };
+            if (app.PasteTarget == IntPtr.Zero)
+            {
+                GifStatus.Text = await PasteService.CopyAsync(link) ? "No se pudo descargar; enlace GIF copiado" : "No se pudo usar el GIF";
+            }
+            else
+            {
+                var target = app.PasteTarget;
+                app.HidePanel();
+                if (!await PasteService.PasteAsync(link, target))
+                {
+                    app.ShowPanel(target);
+                    GifStatus.Text = "No se pudo descargar ni pegar el GIF";
+                }
+            }
+        }
+        finally { busy = false; }
+        e.Handled = true;
+    }
+
+    private void OpenGifSource_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: GifResult gif }) return;
+        try { Process.Start(new ProcessStartInfo { FileName = gif.PageUrl, UseShellExecute = true }); }
+        catch { GifStatus.Text = "No se pudo abrir la página de origen."; }
+        e.Handled = true;
+    }
+
+    public void OnPanelHidden()
+    {
+        CloseImagePreview();
+        gifSearchCancellation?.Cancel();
+        searchTimer.Stop();
     }
     private void FolderFilter_Changed(object sender, SelectionChangedEventArgs e) { if (ready && !updating) RefreshHistory(); }
     private void History_SelectionChanged(object sender, SelectionChangedEventArgs e) { if (!updating) SetSelected(HistoryList.SelectedItem as ClipboardEntry); }
@@ -232,6 +421,36 @@ public partial class MainWindow : Window
     {
         if (e.OriginalSource is DependencyObject source && FindParent<ListBoxItem>(source) != null && FindParent<Button>(source) == null) await Paste(false);
     }
+    private void PreviewImage_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: ClipboardEntry entry } ||
+            entry.Kind != ClipKind.Image || entry.ImageBytes is not { Length: > 0 }) return;
+        try
+        {
+            using var stream = new MemoryStream(entry.ImageBytes, false);
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.DecodePixelWidth = 1200;
+            bitmap.StreamSource = stream;
+            bitmap.EndInit();
+            bitmap.Freeze();
+            var area = System.Windows.Forms.Screen.FromPoint(System.Windows.Forms.Cursor.Position).WorkingArea;
+            var dpi = VisualTreeHelper.GetDpi(this);
+            LargeImage.Width = Math.Min(560, Math.Max(220, area.Width / dpi.DpiScaleX - 70));
+            LargeImage.Height = Math.Min(390, Math.Max(160, area.Height / dpi.DpiScaleY - 95));
+            LargeImage.Source = bitmap;
+            LargeImageTitle.Text = entry.DisplayTitle;
+            LargeImagePopup.IsOpen = true;
+        }
+        catch (Exception) { ShowStatus("No se pudo ampliar esta imagen."); }
+        e.Handled = true;
+    }
+
+    public void CloseImagePreview() => LargeImagePopup.IsOpen = false;
+    private void CloseImagePreview_Click(object sender, RoutedEventArgs e) => CloseImagePreview();
+    private void LargeImagePopup_Closed(object sender, EventArgs e) => LargeImage.Source = null;
+
     private void CardMore_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button button && button.ContextMenu != null)
@@ -290,7 +509,10 @@ public partial class MainWindow : Window
         updating = true;
         try { StartupCheck.IsChecked = !app.IsDemo && StartupService.IsEnabled(); }
         catch (Exception ex) { StartupCheck.IsChecked = false; ShowStatus("No se pudo consultar el inicio: " + ex.Message); }
-        ShortcutCheck.IsChecked = app.State.Settings.OverrideWinV;
+        ShortcutCheck.IsChecked = app.State.Settings.ShortcutEnabled;
+        ShortcutCombo.IsEnabled = app.State.Settings.ShortcutEnabled;
+        foreach (ComboBoxItem item in ShortcutCombo.Items)
+            item.IsSelected = item.Tag?.ToString() == app.State.Settings.Shortcut;
         CaptureCheck.IsChecked = app.State.Settings.CaptureEnabled;
         CaptureCheck.IsEnabled = app.CanSave;
         StartupCheck.IsEnabled = !app.IsDemo;
@@ -311,10 +533,18 @@ public partial class MainWindow : Window
             try { StartupService.SetEnabled(StartupCheck.IsChecked == true); app.State.Settings.StartWithWindows = StartupCheck.IsChecked == true; }
             catch (Exception ex) { updating = true; StartupCheck.IsChecked = app.State.Settings.StartWithWindows; updating = false; ShowStatus("No se pudo cambiar el inicio: " + ex.Message); return; }
         }
-        app.State.Settings.OverrideWinV = ShortcutCheck.IsChecked == true;
+        app.State.Settings.ShortcutEnabled = ShortcutCheck.IsChecked == true;
+        ShortcutCombo.IsEnabled = app.State.Settings.ShortcutEnabled;
         app.SetCapture(CaptureCheck.IsChecked == true);
         app.SettingsChanged();
     }
+    private void ShortcutSelection_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (!ready || updating || ShortcutCombo.SelectedItem is not ComboBoxItem item) return;
+        app.State.Settings.Shortcut = item.Tag?.ToString() ?? "Win+V";
+        app.SettingsChanged();
+    }
+
     private void HistorySetting_Changed(object sender, SelectionChangedEventArgs e)
     {
         if (!ready || updating) return;
@@ -341,18 +571,26 @@ public partial class MainWindow : Window
     private void Header_Drag(object sender, MouseButtonEventArgs e) { if (e.ButtonState == MouseButtonState.Pressed && FindParent<Button>(e.OriginalSource as DependencyObject) == null) DragMove(); }
     private async void Window_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape) { app.HidePanel(); e.Handled = true; }
+        if (e.Key == Key.Escape)
+        {
+            if (LargeImagePopup.IsOpen) CloseImagePreview();
+            else if (HistoryView.Visibility == Visibility.Visible && SearchBar.Visibility == Visibility.Visible && SearchBox.IsKeyboardFocusWithin)
+                SetSearchExpanded(false);
+            else
+                app.HidePanel();
+            e.Handled = true;
+        }
         else if (SettingsView.Visibility != Visibility.Visible)
         {
-            if ((e.Key == Key.Down || e.Key == Key.Up) && (SearchBox.IsKeyboardFocusWithin || HistoryList.IsKeyboardFocusWithin))
+            if (filter is not ("Emoji" or "Symbol" or "Gif") && (e.Key == Key.Down || e.Key == Key.Up) && (SearchBox.IsKeyboardFocusWithin || HistoryList.IsKeyboardFocusWithin))
             {
                 HistoryList.SelectedIndex = Math.Clamp(HistoryList.SelectedIndex + (e.Key == Key.Down ? 1 : -1), 0, Math.Max(0, HistoryList.Items.Count - 1));
                 if (HistoryList.SelectedItem != null) HistoryList.ScrollIntoView(HistoryList.SelectedItem);
                 e.Handled = true;
             }
-            else if (e.Key == Key.Enter && FindParent<Button>(Keyboard.FocusedElement as DependencyObject) == null && (SearchBox.IsKeyboardFocusWithin || HistoryList.IsKeyboardFocusWithin || Editor.IsKeyboardFocusWithin && Keyboard.Modifiers.HasFlag(ModifierKeys.Control)))
+            else if (filter is not ("Emoji" or "Symbol" or "Gif") && e.Key == Key.Enter && FindParent<Button>(Keyboard.FocusedElement as DependencyObject) == null && (SearchBox.IsKeyboardFocusWithin || HistoryList.IsKeyboardFocusWithin || Editor.IsKeyboardFocusWithin && Keyboard.Modifiers.HasFlag(ModifierKeys.Control)))
             { e.Handled = true; await Paste(Keyboard.Modifiers.HasFlag(ModifierKeys.Control)); }
-            else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control) { SearchBox.Focus(); SearchBox.SelectAll(); e.Handled = true; }
+            else if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control) { SetSearchExpanded(true); e.Handled = true; }
         }
     }
 }

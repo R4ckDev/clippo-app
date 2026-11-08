@@ -10,6 +10,7 @@ public sealed class KeyboardService : IDisposable
 {
     private readonly Func<bool> overrideCtrlV;
     private readonly Func<bool> overrideWinV;
+    private readonly Func<ShortcutGesture?>? selectedShortcut;
     private readonly Func<IntPtr, bool> isOwnWindow;
     private readonly Dispatcher dispatcher;
     private readonly NativeMethods.HookProc callback;
@@ -30,6 +31,12 @@ public sealed class KeyboardService : IDisposable
         this.isOwnWindow = isOwnWindow;
         dispatcher = Dispatcher.CurrentDispatcher;
         callback = HandleKeyboard;
+    }
+
+    internal KeyboardService(Func<ShortcutGesture?> selectedShortcut, Func<IntPtr, bool> isOwnWindow)
+        : this(() => false, isOwnWindow, () => false)
+    {
+        this.selectedShortcut = selectedShortcut;
     }
 
     public void Start()
@@ -71,7 +78,8 @@ public sealed class KeyboardService : IDisposable
         {
             var key = Marshal.PtrToStructure<NativeMethods.KeyboardHookData>(lParam);
             // El pegado y la máscara de Inicio que generamos deben atravesar el hook.
-            if (key.VirtualKey != NativeMethods.VkV || (key.Flags & NativeMethods.LlkhfInjected) != 0)
+            if (key.VirtualKey != NativeMethods.VkV ||
+                (key.Flags & NativeMethods.LlkhfInjected) != 0)
                 return NativeMethods.CallNextHookEx(hook, code, wParam, lParam);
 
             int message = wParam.ToInt32();
@@ -84,8 +92,12 @@ public sealed class KeyboardService : IDisposable
                 NativeMethods.IsKeyDown(NativeMethods.VkMenu),
                 NativeMethods.IsKeyDown(NativeMethods.VkLWin),
                 NativeMethods.IsKeyDown(NativeMethods.VkRWin));
-            var decision = policy.Evaluate((int)key.VirtualKey, down, up, false, modifiers,
-                overrideCtrlV(), overrideWinV(), target != IntPtr.Zero && isOwnWindow(target), target);
+            bool ownWindow = target != IntPtr.Zero && isOwnWindow(target);
+            var decision = selectedShortcut is null
+                ? policy.Evaluate((int)key.VirtualKey, down, up, false, modifiers,
+                    overrideCtrlV(), overrideWinV(), ownWindow, target)
+                : policy.EvaluateConfigured((int)key.VirtualKey, down, up, false, modifiers,
+                    selectedShortcut(), ownWindow, target);
             if (!decision.Handled) return NativeMethods.CallNextHookEx(hook, code, wParam, lParam);
 
             // Ctrl de ida y vuelta cancela el menú de Inicio producido por un Win sin letra.

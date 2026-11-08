@@ -140,6 +140,38 @@ tests.Add(("Legacy settings remain identifiable and independent hotkey choices s
     Assert(restarted.Settings.OverrideWinV && !restarted.Settings.OverrideCtrlV && restarted.Settings.ShortcutSchemaVersion == 1, "Win+V and Ctrl+V preferences did not persist independently");
     Assert(!restarted.Settings.CaptureEnabled && restarted.Settings.MaxHistory == 500 && restarted.Settings.RetentionDays == 90, "Shortcut persistence changed unrelated settings");
 }));
+tests.Add(("Configured shortcut survives encrypted restart", () =>
+{
+    var store = new ClipboardStore(Path.Combine(testRoot, "configured-shortcut"));
+    var state = new AppState();
+    state.Settings.ShortcutSchemaVersion = 2;
+    state.Settings.Shortcut = "Alt+Shift+V";
+    state.Settings.ShortcutEnabled = false;
+    store.Save(state);
+    var restored = new ClipboardStore(store.DataDirectory).Load().Settings;
+    Assert(restored.ShortcutSchemaVersion == 2 && restored.Shortcut == "Alt+Shift+V" && !restored.ShortcutEnabled, "Configured shortcut was lost");
+}));
+
+tests.Add(("Unicode 18 emoji and symbols load lazily and filter in Spanish", () =>
+{
+    Assert(PickerCatalog.Emojis.Count == 3963, "Emoji catalog is incomplete: " + PickerCatalog.Emojis.Count);
+    Assert(PickerCatalog.Symbols.Count == 221, "Symbol catalog is incomplete");
+    Assert(PickerCatalog.Rows(PickerCatalog.Emojis, "Todas las categorías", "sonrisa").SelectMany(row => row.Items).Any(item => item.Glyph == "😀"), "Spanish emoji search failed");
+    Assert(PickerCatalog.Rows(PickerCatalog.Symbols, "Flechas", "").SelectMany(row => row.Items).All(item => item.Group == "Flechas"), "Symbol category failed");
+    Assert(PickerCatalog.Rows(PickerCatalog.Emojis, null, "").All(row => row.Items.Count <= 7), "Virtualized picker row is too wide");
+}));
+
+tests.Add(("Wikimedia GIF parser accepts only HTTPS GIF media from Wikimedia", () =>
+{
+    const string json = "{\"query\":{\"pages\":[{" +
+        "\"index\":2,\"title\":\"File:Good.gif\",\"imageinfo\":[{\"mime\":\"image/gif\",\"url\":\"https://upload.wikimedia.org/good.gif\",\"thumburl\":\"https://thumb.wikimedia.org/good.gif\"}]}," +
+        "{\"index\":1,\"title\":\"File:Bad.gif\",\"imageinfo\":[{\"mime\":\"image/gif\",\"url\":\"https://example.com/bad.gif\"}]}," +
+        "{\"index\":3,\"title\":\"File:Fake.png\",\"imageinfo\":[{\"mime\":\"image/png\",\"url\":\"https://upload.wikimedia.org/fake.png\"}]}]}}";
+    using var document = JsonDocument.Parse(json);
+    var gifs = WikimediaGifService.Parse(document.RootElement);
+    Assert(gifs.Count == 1 && gifs[0].Title == "Good.gif" && gifs[0].PageUrl.StartsWith("https://commons.wikimedia.org/wiki/", StringComparison.Ordinal), "GIF parser accepted an unsafe or non-GIF result");
+}));
+
 foreach (var (name, test) in tests)
 {
     try { test(); passed++; Console.WriteLine("PASS " + name); }

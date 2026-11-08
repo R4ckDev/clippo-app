@@ -9,5 +9,9 @@
     <Compile Include="../../src/Clippo.Windows/Models/*.cs" Link="Models/%(Filename)%(Extension)" />
     <Compile Include="../../src/Clippo.Windows/Services/ClipboardStore.cs" Link="Services/ClipboardStore.cs" />
     <Compile Include="../../src/Clippo.Windows/Services/Dpapi.cs" Link="Services/Dpapi.cs" />
+    <Compile Include="../../src/Clippo.Windows/Services/PickerCatalog.cs" Link="Services/PickerCatalog.cs" />
+    <Compile Include="../../src/Clippo.Windows/Services/WikimediaGifService.cs" Link="Services/WikimediaGifService.cs" />
+    <EmbeddedResource Include="../../src/Clippo.Windows/Assets/emoji-18.tsv" LogicalName="Clippo.Assets.emoji-18.tsv" />
+    <EmbeddedResource Include="../../src/Clippo.Windows/Assets/symbols.tsv" LogicalName="Clippo.Assets.symbols.tsv" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,222 @@
+# Unicode CLDR 49; tab-separated glyph, group, es, en, es-keywords
+«	Puntuación	comillas latinas de apertura	comillas latinas de apertura	apertura | comillas angulares | comillas de apertura | comillas españolas | comillas francesas | comillas latinas de apertura
+»	Puntuación	comillas latinas de cierre	comillas latinas de cierre	cierre | comillas angulares | comillas de cierre | comillas españolas | comillas francesas | comillas latinas de cierre
+‹	Puntuación	SINGLE LEFT-POINTING ANGLE QUOTATION MARK	SINGLE LEFT-POINTING ANGLE QUOTATION MARK	SINGLE LEFT-POINTING ANGLE QUOTATION MARK
+›	Puntuación	SINGLE RIGHT-POINTING ANGLE QUOTATION MARK	SINGLE RIGHT-POINTING ANGLE QUOTATION MARK	SINGLE RIGHT-POINTING ANGLE QUOTATION MARK
+“	Puntuación	comillas dobles izquierdas	comillas dobles izquierdas	comillas | comillas de apertura | comillas dobles | comillas dobles izquierdas
+”	Puntuación	comillas dobles derechas	comillas dobles derechas	comillas | comillas alemanas | comillas de cierre | comillas dobles | comillas dobles derechas
+‘	Puntuación	apóstrofo izquierdo	apóstrofo izquierdo	apóstrofo | apóstrofo izquierdo | comillas | comillas simples
+’	Puntuación	apóstrofo derecho	apóstrofo derecho	apóstrofo | apóstrofo derecho | comillas | comillas simples
+‚	Puntuación	apóstrofo derecho bajo	apóstrofo derecho bajo	apóstrofo | apóstrofo derecho bajo | comillas | comillas bajas
+„	Puntuación	comillas dobles derechas bajas	comillas dobles derechas bajas	comillas | comillas alemanas | comillas de apertura | comillas dobles | comillas dobles derechas bajas
+…	Puntuación	puntos suspensivos	puntos suspensivos	elipsis | omisión | puntos | puntos suspensivos
+¡	Puntuación	exclamación de apertura	exclamación de apertura	exclamación | exclamación de apertura | signo de admiración | sorpresa
+¿	Puntuación	interrogación de apertura	interrogación de apertura	interrogación | interrogación de apertura | pregunta | signo de interrogación
+—	Puntuación	raya	raya	guion largo | raya
+–	Puntuación	guion corto	guion corto	guion | guion corto | semimenos
+•	Puntuación	bolo	bolo	boliche | bolo | punto | topo | viñeta
+·	Puntuación	punto medio	punto medio	alto | interpunto | medio | punto | punto centrado
+§	Puntuación	signo de sección	signo de sección	párrafo | sección | signo | signo de párrafo | signo de sección
+¶	Puntuación	calderón	calderón	calderón | marca de párrafo | párrafo | signo de párrafo
+©	Puntuación	copyright	copyright	c | copyright | símbolo
+®	Puntuación	marca registrada	marca registrada	marca registrada | r | símbolo de marca registrada
+™	Puntuación	símbolo de marca comercial	símbolo de marca comercial	marca comercial | símbolo de marca comercial
+°	Puntuación	grado	grado	grado | o volada | o voladita
+′	Puntuación	prima	prima	prima
+″	Puntuación	doble prima	doble prima	doble prima | prima
+†	Puntuación	signo de cruz	signo de cruz	cruz | daga | obelisco | signo de cruz
+‡	Puntuación	signo de cruz doble	signo de cruz doble	cruz | daga | doble | obelisco | signo de cruz doble
+※	Puntuación	marca de referencia	marca de referencia	asterisco japonés | marca de referencia | omejirushi
+‼	Puntuación	exclamación doble	exclamación doble	!! | exclamación | exclamación doble | puntuación | sorpresa
+⁇	Puntuación	DOUBLE QUESTION MARK	DOUBLE QUESTION MARK	DOUBLE QUESTION MARK
+⁈	Puntuación	QUESTION EXCLAMATION MARK	QUESTION EXCLAMATION MARK	QUESTION EXCLAMATION MARK
+⁉	Puntuación	exclamación e interrogación	exclamación e interrogación	! | !? | ? | exclamación | exclamación e interrogación | interrogación
+±	Matemáticas	signo más/menos	signo más/menos	mas | menos | signo | signo más/menos
+×	Matemáticas	signo de multiplicación	signo de multiplicación	multiplicación | multiplicar | signo de multiplicación
+÷	Matemáticas	signo de división	signo de división	dividir | división | lemnisco | óbelo | signo | signo de división
+≠	Matemáticas	no igual	no igual	inecuación | inecualidad | no igual | no igual a
+≈	Matemáticas	casi igual	casi igual	aproximación | aproximado | casi igual | casi igual a
+≡	Matemáticas	equivalente a	equivalente a	equivalente | equivalente a | exacto | idéntico | menú de hamburguesa | triple
+≤	Matemáticas	menor que o igual	menor que o igual	igual | igual a | inecualidad | menor que | menor que o igual
+≥	Matemáticas	mayor que o igual	mayor que o igual	igual | igual a | inecualidad | mayor que | mayor que o igual
+∞	Matemáticas	signo de infinito	signo de infinito	infinito | signo de infinito
+√	Matemáticas	raíz cuadrada	raíz cuadrada	base | cuadrada | radical | raíz | sordo
+∑	Matemáticas	sumativa n-aria	sumativa n-aria	matemáticas | sumativa | sumativa n-aria
+∏	Matemáticas	producto n-ario	producto n-ario	lógica | producto | producto n-ario
+∫	Matemáticas	integral	integral	cálculo | integral
+∂	Matemáticas	derivada parcial	derivada parcial	derivada parcial | diferencial
+∆	Matemáticas	incremento	incremento	incremento | triángulo
+∇	Matemáticas	nabla	nabla	nabla | triángulo
+∈	Matemáticas	elemento de	elemento de	conjunto | contiene | elemento | elemento de | miembro
+∉	Matemáticas	no es elemento	no es elemento	elemento | no es elemento
+∋	Matemáticas	contiene como miembro	contiene como miembro	contiene como miembro | elemento
+∩	Matemáticas	intersección	intersección	conjunto | intersección
+∪	Matemáticas	unión	unión	colección | conjunto | unión
+∅	Matemáticas	conjunto vacío	conjunto vacío	conjunto vacío | matemáticas
+∀	Matemáticas	para todo	para todo	cualquiera | para todo | todo | universal
+∃	Matemáticas	existe	existe	existe
+∴	Matemáticas	conclusión	conclusión	conclusión | lógica | por tanto
+∵	Matemáticas	porque	porque	lógica | porque
+∝	Matemáticas	proporcional	proporcional	proporcional | proporcionalidad
+∼	Matemáticas	operador de virgulilla	operador de virgulilla	operador | operador de virgulilla | tilde
+≅	Matemáticas	aproximadamente igual a	aproximadamente igual a	aproximadamente igual a | congruencia | igualdad | isomorfismo | matemáticas
+≪	Matemáticas	mucho menor que	mucho menor que	desigualdad | matemáticas | mucho menor que
+≫	Matemáticas	mucho mayor que	mucho mayor que	desigualdad | matemáticas | mayor que | mucho
+∧	Matemáticas	y lógica	y lógica	circunflejo | cuña | y lógica
+∨	Matemáticas	LOGICAL OR	LOGICAL OR	LOGICAL OR
+⊕	Matemáticas	más dentro de círculo	más dentro de círculo	más | más dentro de círculo
+⊗	Matemáticas	por dentro de círculo	por dentro de círculo	por dentro de círculo | producto | tensor
+⊥	Matemáticas	tachuela hacia arriba	tachuela hacia arriba	contradicción | falsum | tachuela hacia arriba
+∥	Matemáticas	paralelo	paralelo	paralelo
+∠	Matemáticas	ángulo	ángulo	agudo | ángulo
+∟	Matemáticas	ángulo recto	ángulo recto	ángulo recto | matemáticas
+⊢	Matemáticas	RIGHT TACK	RIGHT TACK	RIGHT TACK
+⊣	Matemáticas	LEFT TACK	LEFT TACK	LEFT TACK
+⌈	Matemáticas	LEFT CEILING	LEFT CEILING	LEFT CEILING
+⌉	Matemáticas	RIGHT CEILING	RIGHT CEILING	RIGHT CEILING
+⌊	Matemáticas	LEFT FLOOR	LEFT FLOOR	LEFT FLOOR
+⌋	Matemáticas	RIGHT FLOOR	RIGHT FLOOR	RIGHT FLOOR
+←	Flechas	flecha apuntando hacia la izquierda	flecha apuntando hacia la izquierda	apuntar | flecha | flecha apuntando hacia la izquierda | hacia la izquierda | izquierda
+↑	Flechas	flecha apuntando hacia arriba	flecha apuntando hacia arriba	apuntar | arriba | flecha | flecha apuntando hacia arriba | hacia arriba
+→	Flechas	flecha apuntando hacia la derecha	flecha apuntando hacia la derecha	apuntar | derecha | flecha | flecha apuntando hacia la derecha | hacia la derecha
+↓	Flechas	flecha apuntando hacia abajo	flecha apuntando hacia abajo	abajo | apuntar | flecha | flecha apuntando hacia abajo | hacia abajo
+↔	Flechas	flecha izquierda y derecha	flecha izquierda y derecha	derecha | dirección | flecha | flecha izquierda y derecha | izquierda
+↕	Flechas	flecha arriba y abajo	flecha arriba y abajo	abajo | arriba | dirección | flecha | flecha arriba y abajo
+↖	Flechas	flecha hacia la esquina superior izquierda	flecha hacia la esquina superior izquierda	arriba | dirección | flecha | flecha hacia la esquina superior izquierda | izquierda | noroeste
+↗	Flechas	flecha hacia la esquina superior derecha	flecha hacia la esquina superior derecha	arriba | derecha | dirección | flecha | flecha hacia la esquina superior derecha | noreste
+↘	Flechas	flecha hacia la esquina inferior derecha	flecha hacia la esquina inferior derecha	abajo | derecha | dirección | flecha | flecha hacia la esquina inferior derecha | sudeste
+↙	Flechas	flecha hacia la esquina inferior izquierda	flecha hacia la esquina inferior izquierda	abajo | dirección | flecha | flecha hacia la esquina inferior izquierda | izquierda | suroeste
+⇐	Flechas	flecha doble hacia la izquierda	flecha doble hacia la izquierda	doble | flecha | izquierda
+⇑	Flechas	flecha doble hacia arriba	flecha doble hacia arriba	arriba | doble | flecha
+⇒	Flechas	flecha doble hacia la derecha	flecha doble hacia la derecha	derecha | doble | flecha
+⇓	Flechas	flecha doble hacia abajo	flecha doble hacia abajo	abajo | doble | flecha
+⇔	Flechas	flecha doble hacia la izquierda y la derecha	flecha doble hacia la izquierda y la derecha	derecha | doble | flecha | izquierda
+⇕	Flechas	UP DOWN DOUBLE ARROW	UP DOWN DOUBLE ARROW	UP DOWN DOUBLE ARROW
+↩	Flechas	flecha derecha curvándose a la izquierda	flecha derecha curvándose a la izquierda	curva | dirección | flecha | flecha derecha curvándose a la izquierda | izquierda
+↪	Flechas	flecha izquierda curvándose a la derecha	flecha izquierda curvándose a la derecha	curva | derecha | dirección | flecha | flecha izquierda curvándose a la derecha
+⤴	Flechas	flecha derecha curvándose hacia arriba	flecha derecha curvándose hacia arriba	arriba | curva | dirección | flecha | flecha derecha curvándose hacia arriba
+⤵	Flechas	flecha derecha curvándose hacia abajo	flecha derecha curvándose hacia abajo	abajo | curva | dirección | flecha | flecha derecha curvándose hacia abajo
+➔	Flechas	HEAVY WIDE-HEADED RIGHTWARDS ARROW	HEAVY WIDE-HEADED RIGHTWARDS ARROW	HEAVY WIDE-HEADED RIGHTWARDS ARROW
+➜	Flechas	HEAVY ROUND-TIPPED RIGHTWARDS ARROW	HEAVY ROUND-TIPPED RIGHTWARDS ARROW	HEAVY ROUND-TIPPED RIGHTWARDS ARROW
+➝	Flechas	TRIANGLE-HEADED RIGHTWARDS ARROW	TRIANGLE-HEADED RIGHTWARDS ARROW	TRIANGLE-HEADED RIGHTWARDS ARROW
+➞	Flechas	HEAVY TRIANGLE-HEADED RIGHTWARDS ARROW	HEAVY TRIANGLE-HEADED RIGHTWARDS ARROW	HEAVY TRIANGLE-HEADED RIGHTWARDS ARROW
+➤	Flechas	BLACK RIGHTWARDS ARROWHEAD	BLACK RIGHTWARDS ARROWHEAD	BLACK RIGHTWARDS ARROWHEAD
+€	Monedas	euro	euro	divisa | EUR | euro | moneda
+$	Monedas	dólar	dólar	dinero | dólar | peso | USD
+£	Monedas	libra esterlina	libra esterlina	divisa | EGP | GBP | libra | libra esterlina | moneda
+¥	Monedas	yen	yen	CNY | divisa | JPY | moneda | yen | yuan
+₹	Monedas	rupia india	rupia india	divisa | moneda | rupia | rupia india
+₩	Monedas	won	won	KPW | KRW | won
+₽	Monedas	rublo	rublo	divisa | moneda | rublo
+₿	Monedas	bitcóin	bitcóin	bitcoin | bitcóin | BTC
+¢	Monedas	céntimo	céntimo	centavo | céntimo
+₡	Monedas	colón costarricense	colón costarricense	colón costarricense
+₨	Monedas	rupia	rupia	moneda | rupia
+₦	Monedas	naira nigeriano	naira nigeriano	naira nigeriano
+₱	Monedas	peso	peso	peso
+₫	Monedas	dong vietnamita	dong vietnamita	dong vietnamita
+₭	Monedas	kip laosiano	kip laosiano	kip laosiano
+₮	Monedas	tugrik mongol	tugrik mongol	tugrik mongol
+₲	Monedas	guaraní paraguayo	guaraní paraguayo	guaraní paraguayo
+₴	Monedas	grivna ucraniana	grivna ucraniana	grivna ucraniana
+₵	Monedas	cedi ghanés	cedi ghanés	cedi ghanés
+₸	Monedas	tengue kazajo	tengue kazajo	tengue kazajo
+₺	Monedas	lira turca	lira turca	lira turca
+₼	Monedas	manat azerbaiyano	manat azerbaiyano	manat azerbaiyano
+₾	Monedas	lari georgiano	lari georgiano	lari georgiano
+■	Formas	cuadrado relleno	cuadrado relleno	cuadrado | relleno
+□	Formas	cuadrado hueco	cuadrado hueco	cuadrado | hueco
+▲	Formas	triángulo relleno apuntando hacia arriba	triángulo relleno apuntando hacia arriba	arriba | flecha | hacia arriba | relleno | triángulo | triángulo relleno apuntando hacia arriba
+△	Formas	triángulo hueco que apunta hacia arriba	triángulo hueco que apunta hacia arriba	apunta | arriba | hueco | triángulo
+▼	Formas	triángulo relleno apuntando hacia abajo	triángulo relleno apuntando hacia abajo	abajo | flecha | hacia abajo | relleno | triángulo | triángulo relleno apuntando hacia abajo
+▽	Formas	triángulo hueco que apunta hacia abajo	triángulo hueco que apunta hacia abajo	abajo | apunta | hueco | triángulo
+◆	Formas	rombo relleno	rombo relleno	relleno | rombo
+◇	Formas	rombo hueco	rombo hueco	hueco | rombo
+●	Formas	círculo relleno	círculo relleno	círculo | círculo relleno
+○	Formas	círculo hueco	círculo hueco	anillo | círculo | hueco
+◐	Formas	círculo con la mitad izquierda rellena	círculo con la mitad izquierda rellena	círculo | izquierda | mitad | rellena
+◑	Formas	círculo con la mitad derecha rellena	círculo con la mitad derecha rellena	círculo | derecha | mitad | rellena
+◒	Formas	círculo con la mitad inferior rellena	círculo con la mitad inferior rellena	círculo | inferior | mitad | rellena
+◓	Formas	círculo con la mitad superior rellena	círculo con la mitad superior rellena	círculo | mitad | rellena | superior
+★	Formas	BLACK STAR	BLACK STAR	BLACK STAR
+☆	Formas	WHITE STAR	WHITE STAR	WHITE STAR
+✦	Formas	BLACK FOUR POINTED STAR	BLACK FOUR POINTED STAR	BLACK FOUR POINTED STAR
+✧	Formas	WHITE FOUR POINTED STAR	WHITE FOUR POINTED STAR	WHITE FOUR POINTED STAR
+✩	Formas	STRESS OUTLINED WHITE STAR	STRESS OUTLINED WHITE STAR	STRESS OUTLINED WHITE STAR
+✪	Formas	CIRCLED WHITE STAR	CIRCLED WHITE STAR	CIRCLED WHITE STAR
+✓	Formas	CHECK MARK	CHECK MARK	CHECK MARK
+✔	Formas	marca de verificación	marca de verificación	✓ | marca | marca de verificación | selección | verificación
+✕	Formas	MULTIPLICATION X	MULTIPLICATION X	MULTIPLICATION X
+✖	Formas	multiplicación	multiplicación	× | cancelar | marca | multiplicación | prohibido | signo de multiplicación | x
+✗	Formas	BALLOT X	BALLOT X	BALLOT X
+✘	Formas	HEAVY BALLOT X	HEAVY BALLOT X	HEAVY BALLOT X
+☑	Formas	casilla con marca de verificación	casilla con marca de verificación	✓ | casilla | casilla con marca de verificación | marca | selección | verificación
+☒	Formas	BALLOT BOX WITH X	BALLOT BOX WITH X	BALLOT BOX WITH X
+α	Letras griegas	GREEK SMALL LETTER ALPHA	GREEK SMALL LETTER ALPHA	GREEK SMALL LETTER ALPHA
+β	Letras griegas	GREEK SMALL LETTER BETA	GREEK SMALL LETTER BETA	GREEK SMALL LETTER BETA
+γ	Letras griegas	GREEK SMALL LETTER GAMMA	GREEK SMALL LETTER GAMMA	GREEK SMALL LETTER GAMMA
+δ	Letras griegas	GREEK SMALL LETTER DELTA	GREEK SMALL LETTER DELTA	GREEK SMALL LETTER DELTA
+ε	Letras griegas	GREEK SMALL LETTER EPSILON	GREEK SMALL LETTER EPSILON	GREEK SMALL LETTER EPSILON
+ζ	Letras griegas	GREEK SMALL LETTER ZETA	GREEK SMALL LETTER ZETA	GREEK SMALL LETTER ZETA
+η	Letras griegas	GREEK SMALL LETTER ETA	GREEK SMALL LETTER ETA	GREEK SMALL LETTER ETA
+θ	Letras griegas	GREEK SMALL LETTER THETA	GREEK SMALL LETTER THETA	GREEK SMALL LETTER THETA
+ι	Letras griegas	GREEK SMALL LETTER IOTA	GREEK SMALL LETTER IOTA	GREEK SMALL LETTER IOTA
+κ	Letras griegas	GREEK SMALL LETTER KAPPA	GREEK SMALL LETTER KAPPA	GREEK SMALL LETTER KAPPA
+λ	Letras griegas	GREEK SMALL LETTER LAMDA	GREEK SMALL LETTER LAMDA	GREEK SMALL LETTER LAMDA
+μ	Letras griegas	GREEK SMALL LETTER MU	GREEK SMALL LETTER MU	GREEK SMALL LETTER MU
+ν	Letras griegas	GREEK SMALL LETTER NU	GREEK SMALL LETTER NU	GREEK SMALL LETTER NU
+ξ	Letras griegas	GREEK SMALL LETTER XI	GREEK SMALL LETTER XI	GREEK SMALL LETTER XI
+ο	Letras griegas	GREEK SMALL LETTER OMICRON	GREEK SMALL LETTER OMICRON	GREEK SMALL LETTER OMICRON
+π	Letras griegas	GREEK SMALL LETTER PI	GREEK SMALL LETTER PI	GREEK SMALL LETTER PI
+ρ	Letras griegas	GREEK SMALL LETTER RHO	GREEK SMALL LETTER RHO	GREEK SMALL LETTER RHO
+σ	Letras griegas	GREEK SMALL LETTER SIGMA	GREEK SMALL LETTER SIGMA	GREEK SMALL LETTER SIGMA
+τ	Letras griegas	GREEK SMALL LETTER TAU	GREEK SMALL LETTER TAU	GREEK SMALL LETTER TAU
+υ	Letras griegas	GREEK SMALL LETTER UPSILON	GREEK SMALL LETTER UPSILON	GREEK SMALL LETTER UPSILON
+φ	Letras griegas	GREEK SMALL LETTER PHI	GREEK SMALL LETTER PHI	GREEK SMALL LETTER PHI
+χ	Letras griegas	GREEK SMALL LETTER CHI	GREEK SMALL LETTER CHI	GREEK SMALL LETTER CHI
+ψ	Letras griegas	GREEK SMALL LETTER PSI	GREEK SMALL LETTER PSI	GREEK SMALL LETTER PSI
+ω	Letras griegas	GREEK SMALL LETTER OMEGA	GREEK SMALL LETTER OMEGA	GREEK SMALL LETTER OMEGA
+Α	Letras griegas	GREEK CAPITAL LETTER ALPHA	GREEK CAPITAL LETTER ALPHA	GREEK CAPITAL LETTER ALPHA
+Β	Letras griegas	GREEK CAPITAL LETTER BETA	GREEK CAPITAL LETTER BETA	GREEK CAPITAL LETTER BETA
+Γ	Letras griegas	GREEK CAPITAL LETTER GAMMA	GREEK CAPITAL LETTER GAMMA	GREEK CAPITAL LETTER GAMMA
+Δ	Letras griegas	GREEK CAPITAL LETTER DELTA	GREEK CAPITAL LETTER DELTA	GREEK CAPITAL LETTER DELTA
+Ε	Letras griegas	GREEK CAPITAL LETTER EPSILON	GREEK CAPITAL LETTER EPSILON	GREEK CAPITAL LETTER EPSILON
+Ζ	Letras griegas	GREEK CAPITAL LETTER ZETA	GREEK CAPITAL LETTER ZETA	GREEK CAPITAL LETTER ZETA
+Η	Letras griegas	GREEK CAPITAL LETTER ETA	GREEK CAPITAL LETTER ETA	GREEK CAPITAL LETTER ETA
+Θ	Letras griegas	GREEK CAPITAL LETTER THETA	GREEK CAPITAL LETTER THETA	GREEK CAPITAL LETTER THETA
+Ι	Letras griegas	GREEK CAPITAL LETTER IOTA	GREEK CAPITAL LETTER IOTA	GREEK CAPITAL LETTER IOTA
+Κ	Letras griegas	GREEK CAPITAL LETTER KAPPA	GREEK CAPITAL LETTER KAPPA	GREEK CAPITAL LETTER KAPPA
+Λ	Letras griegas	GREEK CAPITAL LETTER LAMDA	GREEK CAPITAL LETTER LAMDA	GREEK CAPITAL LETTER LAMDA
+Μ	Letras griegas	GREEK CAPITAL LETTER MU	GREEK CAPITAL LETTER MU	GREEK CAPITAL LETTER MU
+Ν	Letras griegas	GREEK CAPITAL LETTER NU	GREEK CAPITAL LETTER NU	GREEK CAPITAL LETTER NU
+Ξ	Letras griegas	GREEK CAPITAL LETTER XI	GREEK CAPITAL LETTER XI	GREEK CAPITAL LETTER XI
+Ο	Letras griegas	GREEK CAPITAL LETTER OMICRON	GREEK CAPITAL LETTER OMICRON	GREEK CAPITAL LETTER OMICRON
+Π	Letras griegas	GREEK CAPITAL LETTER PI	GREEK CAPITAL LETTER PI	GREEK CAPITAL LETTER PI
+Ρ	Letras griegas	GREEK CAPITAL LETTER RHO	GREEK CAPITAL LETTER RHO	GREEK CAPITAL LETTER RHO
+Σ	Letras griegas	GREEK CAPITAL LETTER SIGMA	GREEK CAPITAL LETTER SIGMA	GREEK CAPITAL LETTER SIGMA
+Τ	Letras griegas	GREEK CAPITAL LETTER TAU	GREEK CAPITAL LETTER TAU	GREEK CAPITAL LETTER TAU
+Υ	Letras griegas	GREEK CAPITAL LETTER UPSILON	GREEK CAPITAL LETTER UPSILON	GREEK CAPITAL LETTER UPSILON
+Φ	Letras griegas	GREEK CAPITAL LETTER PHI	GREEK CAPITAL LETTER PHI	GREEK CAPITAL LETTER PHI
+Χ	Letras griegas	GREEK CAPITAL LETTER CHI	GREEK CAPITAL LETTER CHI	GREEK CAPITAL LETTER CHI
+Ψ	Letras griegas	GREEK CAPITAL LETTER PSI	GREEK CAPITAL LETTER PSI	GREEK CAPITAL LETTER PSI
+Ω	Letras griegas	GREEK CAPITAL LETTER OMEGA	GREEK CAPITAL LETTER OMEGA	GREEK CAPITAL LETTER OMEGA
+♪	Música y otros	corchea	corchea	corchea | música | nota
+♫	Música y otros	BEAMED EIGHTH NOTES	BEAMED EIGHTH NOTES	BEAMED EIGHTH NOTES
+♩	Música y otros	QUARTER NOTE	QUARTER NOTE	QUARTER NOTE
+♬	Música y otros	BEAMED SIXTEENTH NOTES	BEAMED SIXTEENTH NOTES	BEAMED SIXTEENTH NOTES
+♭	Música y otros	bemol	bemol	bemol | música | nota
+♮	Música y otros	MUSIC NATURAL SIGN	MUSIC NATURAL SIGN	MUSIC NATURAL SIGN
+♯	Música y otros	sostenido	sostenido	diesis | música | nota | sostenido
+☀	Música y otros	sol	sol	espacio | rayos | sol | soleado
+☁	Música y otros	nube	nube	nube | tiempo
+☂	Música y otros	paraguas	paraguas	lluvia | paraguas | paraguas abierto
+☃	Música y otros	muñeco de nieve con nieve	muñeco de nieve con nieve	muñeco de nieve con nieve | nieve
+⚡	Música y otros	alto voltaje	alto voltaje	alto voltaje | electricidad | peligro | peligro de alto voltaje | señal de alto voltaje | voltaje
+☯	Música y otros	yin yang	yin yang	religión | taoísmo | yang | yin
+☮	Música y otros	símbolo de la paz	símbolo de la paz	paz | símbolo de la paz
+☭	Música y otros	HAMMER AND SICKLE	HAMMER AND SICKLE	HAMMER AND SICKLE
+☪	Música y otros	media luna y estrella	media luna y estrella	estrella | islam | luna | media luna y estrella | religión
+☸	Música y otros	rueda del dharma	rueda del dharma	budismo | dharma | religión | rueda | rueda del dharma
+☼	Música y otros	WHITE SUN WITH RAYS	WHITE SUN WITH RAYS	WHITE SUN WITH RAYS
+☾	Música y otros	LAST QUARTER MOON	LAST QUARTER MOON	LAST QUARTER MOON
+☽	Música y otros	FIRST QUARTER MOON	FIRST QUARTER MOON	FIRST QUARTER MOON

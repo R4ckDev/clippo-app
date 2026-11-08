@@ -8,5 +8,6 @@
   <ItemGroup>
     <Compile Include="../../src/Clippo.Windows/Services/NativeMethods.cs" Link="Services/NativeMethods.cs" />
     <Compile Include="../../src/Clippo.Windows/Services/HotkeyPolicy.cs" Link="Services/HotkeyPolicy.cs" />
+    <Compile Include="../../src/Clippo.Windows/Services/PopupPlacement.cs" Link="Services/PopupPlacement.cs" />
   </ItemGroup>
 </Project>

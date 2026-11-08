@@ -1,7 +1,7 @@
 param(
     [string]$BinaryDirectory = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'build\windows\app'),
     [string]$CompilerPath = $env:INNO_SETUP_COMPILER,
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.1.0',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.1.1',
     [switch]$QaBuild
 )
 
@@ -86,5 +86,5 @@ Write-Output ('SHA256: ' + (Get-FileHash -LiteralPath $installerPath -Algorithm 
 if ($QaBuild) {
     Write-Output ('QA AppId y valor Run: ' + $qaStartupValue)
     Write-Output ('QA carpeta y grupo: ' + $qaInstallName)
-    Write-Output 'QA no ejecuta la aplicación al terminar. Usa /TASKS="!startup,!desktopicon" para una prueba sin inicio automático ni acceso directo en el escritorio.'
+    Write-Output 'QA inicia la aplicación aislada en modo demostración al terminar. Usa /TASKS="!startup,!desktopicon" para evitar inicio con Windows y el acceso directo de escritorio.'
 }

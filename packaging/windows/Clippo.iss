@@ -3,7 +3,7 @@
 #endif
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.1.1"
 #endif
 #ifndef BinaryDirectory
   #define BinaryDirectory AddBackslash(SourcePath) + "..\..\build\windows\app"
@@ -106,10 +106,8 @@ Name: "{group}\{#InstallNameOverride}"; Filename: "{app}\Clippo.exe"; Parameters
 Name: "{group}\Desinstalar {#InstallNameOverride}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#InstallNameOverride}"; Filename: "{app}\Clippo.exe"; Parameters: "{#ShortcutArgumentsOverride}"; WorkingDir: "{app}"; AppUserModelID: "{#StartupValueNameOverride}.Clipboard"; Tasks: desktopicon
 
-#ifndef QA_BUILD
 [Run]
-Filename: "{app}\Clippo.exe"; Parameters: "--startup"; Description: "{cm:LaunchClippo}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
-#endif
+Filename: "{app}\Clippo.exe"; Parameters: "{#StartupArgumentsOverride}"; WorkingDir: "{app}"; Flags: nowait
 
 [Code]
 const

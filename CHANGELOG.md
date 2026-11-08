@@ -1,5 +1,16 @@
 # Historial de cambios
 
+## 0.1.1 — 2026-11-08
+
+- El panel abre junto al mouse y ajusta su posición en los bordes del monitor.
+- Menú contextual oscuro corregido, letras del historial un poco más grandes y papelera sin recorte.
+- La lupa despliega la búsqueda solo cuando se necesita; filtros en botones cuadrados con iconos y ayuda al pasar el mouse.
+- Vista ampliada de imágenes desde el icono del ojo.
+- Atajo para abrir configurable entre cuatro combinaciones.
+- Pestañas de 3.963 emojis Unicode 18.0, 221 símbolos y GIF animados de Wikimedia Commons.
+- Mejoras de memoria: filas virtualizadas, búsqueda diferida y caché limitada de miniaturas.
+- El instalador inicia Clippo en la bandeja al completar la instalación.
+
 ## 0.1.0 — 2026-11-08
 
 Primera versión pública para Windows.

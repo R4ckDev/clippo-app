@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Specialized;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -48,6 +49,28 @@ public static class PasteService
             }
             catch (ExternalException) { }
             catch (Exception ex) when (ex is ArgumentException || ex is NotSupportedException || ex is InvalidOperationException || ex is IOException) { return false; }
+            await Task.Delay(40 * (attempt + 1));
+        }
+        return false;
+    }
+
+    public static async Task<bool> CopyFileAsync(string filePath, string sourceUrl)
+    {
+        if (!File.Exists(filePath)) return false;
+        for (int attempt = 0; attempt < 6; attempt++)
+        {
+            try
+            {
+                var data = new DataObject();
+                data.SetData(ClipboardMonitor.InternalFormat, writeMarker);
+                var files = new StringCollection { filePath };
+                data.SetFileDropList(files);
+                data.SetText(sourceUrl, TextDataFormat.UnicodeText);
+                Clipboard.SetDataObject(data, true);
+                return true;
+            }
+            catch (ExternalException) { }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or InvalidOperationException or IOException) { return false; }
             await Task.Delay(40 * (attempt + 1));
         }
         return false;

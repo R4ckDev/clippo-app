@@ -53,4 +53,8 @@ foreach ($packageName in $runtimePackages.Keys) {
     }
 }
 
+$unicodeLicenseDirectory = Join-Path $publishDirectory 'licenses\unicode'
+[IO.Directory]::CreateDirectory($unicodeLicenseDirectory) | Out-Null
+Copy-Item -LiteralPath (Join-Path $repositoryRoot 'docs\UNICODE-LICENSE.txt') -Destination (Join-Path $unicodeLicenseDirectory 'LICENSE.txt') -Force
+
 Write-Host "Clippo listo: $(Join-Path $publishDirectory 'Clippo.exe')"

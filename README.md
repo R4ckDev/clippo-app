@@ -4,14 +4,16 @@
 
 Un portapapeles de código abierto para Windows. Abre tu historial con **Win + V**, busca lo que copias y vuelve a pegarlo desde un panel compacto que sigue el tema de Windows.
 
-**[Instalador para Windows](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.0/Clippo-v0.1.0-setup.exe)** · [Versión portátil](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.0/Clippo-v0.1.0-windows.zip) · [Contribuir](CONTRIBUTING.md)
+**[Instalador para Windows](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.1/Clippo-v0.1.1-setup.exe)** · [Versión portátil](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.1/Clippo-v0.1.1-windows.zip) · [Contribuir](CONTRIBUTING.md)
 
 ## Qué puedes hacer
 
 - Guardar textos, enlaces e imágenes entre reinicios.
 - Buscar por contenido, título, aplicación, carpetas y etiquetas.
 - Organizar favoritos que no caducan.
-- Revisar y editar un elemento antes de pegarlo.
+- Revisar y editar un elemento antes de pegarlo; ampliar imágenes desde el icono del ojo.
+- Elegir entre 3.963 emojis de Unicode 18.0 y 221 símbolos.
+- Buscar GIF animados en Wikimedia Commons sin clave API y copiar el archivo para pegarlo.
 - Pegar texto sin formato, cambiar mayúsculas o quitar espacios.
 - Pausar la captura y ajustar el tamaño y la duración del historial.
 
@@ -19,8 +21,8 @@ Las imágenes se buscan por título, dimensiones, carpeta y etiquetas; no incluy
 
 ## Instalar y empezar
 
-1. Ejecuta **Clippo-v0.1.0-setup.exe** y sigue el asistente.
-2. Abre Clippo desde el menú Inicio o deja que el instalador lo inicie.
+1. Ejecuta **Clippo-v0.1.1-setup.exe** y sigue el asistente.
+2. Al terminar la instalación, Clippo se inicia en la bandeja del sistema.
 3. Copia texto, un enlace o una imagen y pulsa **Win + V**.
 4. Haz clic en un elemento para pegarlo en la aplicación donde estabas trabajando.
 
@@ -32,8 +34,8 @@ También puedes extraer el ZIP portátil en una carpeta y ejecutar `Clippo.exe`.
 
 | Control | Acción |
 | --- | --- |
-| **Win + V** | Abrir Clippo mientras esté en ejecución y el reemplazo esté activo |
-| **Ctrl + V** | Pegar normalmente en la aplicación actual |
+| **Win + V** | Abrir Clippo junto al mouse con el ajuste inicial |
+| **Atajo configurable** | Elegir Win + V, Ctrl + Mayús + V, Alt + Mayús + V o Ctrl + V en Ajustes |
 | **↑ / ↓** | Elegir un elemento del historial |
 | **Enter** | Pegar el elemento seleccionado |
 | **Ctrl + Enter** | Pegar la selección como texto sin formato |
@@ -45,11 +47,13 @@ Cerrar el panel deja Clippo en la bandeja, junto al reloj. Para terminar la apli
 
 ## Ajustes y datos
 
-Desde **Ajustes** puedes controlar el inicio con Windows, los atajos, la captura y la conservación del historial. Por defecto conserva hasta 1.000 elementos ordinarios durante 30 días; los favoritos se mantienen hasta que los elimines.
+Desde **Ajustes** puedes controlar el inicio con Windows, elegir o desactivar el atajo, pausar la captura y ajustar la conservación del historial. Por defecto conserva hasta 1.000 elementos ordinarios durante 30 días; los favoritos se mantienen hasta que los elimines.
 
-El historial y sus ajustes se guardan en `%LOCALAPPDATA%\Clippo`, cifrados para tu cuenta mediante la protección de datos de Windows (DPAPI), con una copia de recuperación cifrada. El contenido permanece en este equipo, sin cuentas ni sincronización en la nube.
+El historial y sus ajustes se guardan en `%LOCALAPPDATA%\Clippo`, cifrados para tu cuenta mediante la protección de datos de Windows (DPAPI), con una copia de recuperación cifrada. El historial permanece en este equipo, sin cuentas ni sincronización. La búsqueda de GIF envía solo la palabra que escribes a Wikimedia Commons y requiere conexión; los emojis y símbolos funcionan sin internet.
 
 Clippo respeta las marcas de exclusión que proporcionan algunas aplicaciones. Puedes pausar la captura antes de copiar contenido que no quieras conservar. El cifrado protege los archivos almacenados; una sesión abierta de tu cuenta puede acceder a su contenido.
+
+Las copias normales admiten hasta 1 MB de texto o 10 MB por imagen; el historial ordinario limita las imágenes a 200 MB en total. Las miniaturas usan una caché de 32 elementos y las listas cargan solo las filas visibles. Los GIF descargados pueden ocupar una carpeta temporal limitada a 128 MB después de unos minutos. Cada GIF muestra un enlace a su página de origen para revisar la licencia. Algunas fuentes de Windows pueden tardar en mostrar los emojis más nuevos.
 
 La conservación del formato depende de las aplicaciones de origen y destino. Windows puede impedir el pegado automático hacia una aplicación ejecutada como administrador; en ese caso puedes pegar manualmente el elemento que quedó en el portapapeles.
 
@@ -73,7 +77,7 @@ Desde PowerShell, en la raíz del repositorio:
 
 La aplicación completa queda en `build/windows/app/Clippo.exe`. Sin `-Show`, el script de ejecución la inicia en la bandeja.
 
-Las pruebas ordinarias comprueban almacenamiento, búsqueda y la política de atajos. Para incluir las pruebas del portapapeles y el pegado:
+Las pruebas ordinarias comprueban almacenamiento, búsqueda, catálogos Unicode, respuestas GIF y la política de atajos. Para incluir las pruebas del portapapeles y el pegado:
 
 ~~~powershell
 .\scripts\test.ps1 -Integration

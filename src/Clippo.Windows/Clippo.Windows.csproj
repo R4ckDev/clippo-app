@@ -10,7 +10,7 @@
     <AssemblyName>Clippo</AssemblyName>
     <RootNamespace>Clippo</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <ApplicationIcon>Assets\Clippo.ico</ApplicationIcon>
     <Product>Clippo</Product>
     <Authors>R4ckDev</Authors>
@@ -21,5 +21,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\Clippo.ico" />
+    <EmbeddedResource Include="Assets\emoji-18.tsv" />
+    <EmbeddedResource Include="Assets\symbols.tsv" />
   </ItemGroup>
 </Project>
