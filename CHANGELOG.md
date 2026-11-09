@@ -4,6 +4,8 @@
 
 - El pegado ya no espera a cifrar y guardar todo el historial al ocultar el panel.
 - Se eliminó la espera fija de 90 ms al devolver el foco a la aplicación de destino.
+- El historial se guarda en segundo plano y pegar sin editar ya no vuelve a guardar todo el archivo.
+- La vista de edición carga la imagen ampliada solo cuando se abre, evitando esa decodificación al pegar desde la lista.
 
 ## 0.1.2 — 2026-11-08
 

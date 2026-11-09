@@ -111,23 +111,26 @@ public partial class MainWindow : Window
         Editor.Visibility = image ? Visibility.Collapsed : Visibility.Visible;
         ImagePreview.Visibility = image ? Visibility.Visible : Visibility.Collapsed;
         ImagePreview.Source = null;
-        if (image && entry?.ImageBytes is { Length: > 0 })
-        {
-            try
-            {
-                using var stream = new MemoryStream(entry.ImageBytes, false);
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit(); bitmap.CacheOption = BitmapCacheOption.OnLoad; bitmap.DecodePixelWidth = 520; bitmap.StreamSource = stream; bitmap.EndInit(); bitmap.Freeze();
-                ImagePreview.Source = bitmap;
-            }
-            catch (Exception) { ShowStatus("No se pudo mostrar esta imagen."); }
-        }
+        if (image && EditView.Visibility == Visibility.Visible && entry != null) LoadImagePreview(entry);
         PreviewHint.Visibility = entry == null ? Visibility.Visible : Visibility.Collapsed;
         Editor.IsEnabled = entry != null;
         TagBox.IsEnabled = EntryFolder.IsEnabled = PasteButton.IsEnabled = DeleteButton.IsEnabled = CopyButton.IsEnabled = entry != null;
         PlainButton.IsEnabled = TransformButton.IsEnabled = entry != null && !image;
         UpdatePasteLabel();
         editing = false;
+    }
+
+    private void LoadImagePreview(ClipboardEntry entry)
+    {
+        if (entry.ImageBytes is not { Length: > 0 }) return;
+        try
+        {
+            using var stream = new MemoryStream(entry.ImageBytes, false);
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit(); bitmap.CacheOption = BitmapCacheOption.OnLoad; bitmap.DecodePixelWidth = 520; bitmap.StreamSource = stream; bitmap.EndInit(); bitmap.Freeze();
+            ImagePreview.Source = bitmap;
+        }
+        catch (Exception) { ShowStatus("No se pudo mostrar esta imagen."); }
     }
 
     private void UpdatePasteLabel()
@@ -355,7 +358,12 @@ public partial class MainWindow : Window
     private ClipboardEntry? ApplyEdits()
     {
         if (selected == null) return null;
-        if (selected.Kind == ClipKind.Image) selected.Title = TitleEditor.Text.Trim();
+        bool changed = false;
+        if (selected.Kind == ClipKind.Image && selected.Title != TitleEditor.Text.Trim())
+        {
+            selected.Title = TitleEditor.Text.Trim();
+            changed = true;
+        }
         if (selected.Kind != ClipKind.Image && selected.Text != Editor.Text)
         {
             selected.Text = Editor.Text;
@@ -363,18 +371,22 @@ public partial class MainWindow : Window
             selected.Html = selected.Rtf = "";
             selected.Kind = Uri.TryCreate(selected.Text.Trim(), UriKind.Absolute, out var uri) && (uri.Scheme == "http" || uri.Scheme == "https") ? ClipKind.Link : ClipKind.Text;
             selected.ContentHash = ClipboardMonitor.ComputeHash(selected);
+            changed = true;
         }
         var folder = EntryFolder.Text.Trim();
         if (folder.Length > 60) folder = folder[..60];
-        selected.Folder = folder == "Sin carpeta" ? "" : folder;
+        folder = folder == "Sin carpeta" ? "" : folder;
+        if (selected.Folder != folder) { selected.Folder = folder; changed = true; }
         if (selected.Folder.Length > 0 && !app.State.Folders.Contains(selected.Folder))
         {
             app.State.Folders.Add(selected.Folder);
             RefreshFolders();
             EntryFolder.Text = selected.Folder;
+            changed = true;
         }
-        selected.Tags = TagBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(t => t.TrimStart('#')).Where(t => t.Length > 0).Select(t => t.Length > 40 ? t[..40] : t).Distinct(StringComparer.OrdinalIgnoreCase).Take(20).ToList();
-        app.SaveSoon();
+        var tags = TagBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(t => t.TrimStart('#')).Where(t => t.Length > 0).Select(t => t.Length > 40 ? t[..40] : t).Distinct(StringComparer.OrdinalIgnoreCase).Take(20).ToList();
+        if (!selected.Tags.SequenceEqual(tags)) { selected.Tags = tags; changed = true; }
+        if (changed) app.SaveSoon();
         return selected;
     }
 
@@ -397,7 +409,6 @@ public partial class MainWindow : Window
         busy = true;
         try
         {
-            entry.LastUsedAt = DateTimeOffset.Now;
             if (app.PasteTarget == IntPtr.Zero)
             {
                 var copied = await PasteService.CopyAsync(entry, plain);
@@ -470,7 +481,8 @@ public partial class MainWindow : Window
             case "edit":
                 HistoryView.Visibility = SettingsView.Visibility = Visibility.Collapsed;
                 EditView.Visibility = Visibility.Visible;
-                if (entry.Kind != ClipKind.Image) Editor.Focus();
+                if (entry.Kind == ClipKind.Image) LoadImagePreview(entry);
+                else Editor.Focus();
                 break;
             case "plain": if (entry.Kind != ClipKind.Image) await Paste(true); break;
             case "copy": Copy_Click(sender, e); break;

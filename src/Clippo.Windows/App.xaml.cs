@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
@@ -25,6 +26,7 @@ public partial class App : Application
     private Forms.NotifyIcon? tray;
     private Icon? trayIcon;
     private DispatcherTimer? saveTimer;
+    private Task? saveTask;
     private bool storeAvailable = true;
     private bool dirty;
     private IntPtr windowHandle;
@@ -96,7 +98,7 @@ public partial class App : Application
         MainWindow = Panel;
         windowHandle = new WindowInteropHelper(Panel).EnsureHandle();
         saveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(650) };
-        saveTimer.Tick += (_, _) => { saveTimer.Stop(); Flush(); };
+        saveTimer.Tick += (_, _) => { saveTimer.Stop(); QueueSave(); };
         signalRegistration = ThreadPool.RegisterWaitForSingleObject(openSignal, (_, _) => Dispatcher.BeginInvoke(new Action(() => ShowPanel())), null, Timeout.Infinite, false);
         CreateTray();
         if (migratedShortcuts) SaveSoon();
@@ -220,13 +222,74 @@ public partial class App : Application
 
     public void Flush()
     {
-        if (!dirty || IsDemo || !storeAvailable) return;
-        try { Store.Save(State); dirty = false; }
-        catch (Exception ex)
+        if (IsDemo || !storeAvailable) return;
+        saveTimer?.Stop();
+        try { saveTask?.GetAwaiter().GetResult(); }
+        catch { dirty = true; }
+        if (!dirty) return;
+        try { Store.Save(CreateSaveSnapshot()); dirty = false; }
+        catch (Exception ex) { ReportSaveError(ex); }
+    }
+
+    private void QueueSave()
+    {
+        if (!dirty || IsDemo || !storeAvailable || IsExiting || saveTask is { IsCompleted: false }) return;
+        AppState snapshot;
+        try { snapshot = CreateSaveSnapshot(); }
+        catch (Exception ex) { ReportSaveError(ex); return; }
+        dirty = false;
+        var task = Task.Run(() => Store.Save(snapshot));
+        saveTask = task;
+        _ = task.ContinueWith(completed =>
         {
-            SetStatus("No se pudo guardar: " + ex.Message);
-            Notify("El historial no se guardó", ex.Message);
-        }
+            if (Dispatcher.HasShutdownStarted) return;
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (IsExiting || !ReferenceEquals(saveTask, completed)) return;
+                if (completed.IsFaulted)
+                {
+                    dirty = true;
+                    ReportSaveError(completed.Exception!.GetBaseException());
+                }
+                else if (dirty) saveTimer?.Start();
+            }));
+        }, TaskScheduler.Default);
+    }
+
+    private AppState CreateSaveSnapshot()
+    {
+        var settings = State.Settings;
+        return new AppState
+        {
+            Settings = new AppSettings
+            {
+                CaptureEnabled = settings.CaptureEnabled,
+                OverrideCtrlV = settings.OverrideCtrlV,
+                OverrideWinV = settings.OverrideWinV,
+                ShortcutSchemaVersion = settings.ShortcutSchemaVersion,
+                ShortcutEnabled = settings.ShortcutEnabled,
+                Shortcut = settings.Shortcut,
+                StartWithWindows = settings.StartWithWindows,
+                MaxHistory = settings.MaxHistory,
+                RetentionDays = settings.RetentionDays,
+            },
+            Folders = State.Folders.ToList(),
+            Entries = State.Entries.Select(entry => new ClipboardEntry
+            {
+                Id = entry.Id, Kind = entry.Kind, Text = entry.Text, Title = entry.Title,
+                Html = entry.Html, Rtf = entry.Rtf, ImageBytes = entry.ImageBytes,
+                SourceApp = entry.SourceApp, ContentHash = entry.ContentHash,
+                Folder = entry.Folder, Tags = entry.Tags.ToList(), IsFavorite = entry.IsFavorite,
+                CreatedAt = entry.CreatedAt, LastUsedAt = entry.LastUsedAt,
+                ImageWidth = entry.ImageWidth, ImageHeight = entry.ImageHeight,
+            }).ToList(),
+        };
+    }
+
+    private void ReportSaveError(Exception ex)
+    {
+        SetStatus("No se pudo guardar: " + ex.Message);
+        Notify("El historial no se guardó", ex.Message);
     }
 
     public void SetStatus(string message) => Panel?.ShowStatus(message);
