@@ -190,7 +190,7 @@ public partial class App : Application
     {
         Panel.OnPanelHidden();
         Panel.Hide();
-        Flush();
+        // El guardado programado continúa mientras Clippo permanece en la bandeja.
     }
 
     public void SetCapture(bool enabled)

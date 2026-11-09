@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.1.3 — 2026-11-09
+
+- El pegado ya no espera a cifrar y guardar todo el historial al ocultar el panel.
+- Se eliminó la espera fija de 90 ms al devolver el foco a la aplicación de destino.
+
 ## 0.1.2 — 2026-11-08
 
 - Se puede arrastrar el panel desde cualquier espacio libre de la cabecera, manteniendo los botones operativos.

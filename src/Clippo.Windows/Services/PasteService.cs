@@ -104,7 +104,8 @@ public static class PasteService
     {
         if (NativeMethods.IsIconic(target)) NativeMethods.ShowWindow(target, 9);
         NativeMethods.SetForegroundWindow(target);
-        await Task.Delay(90);
+        for (int attempt = 0; attempt < 12 && NativeMethods.GetForegroundWindow() != target; attempt++)
+            await Task.Delay(10);
         if (!NativeMethods.IsWindow(target) || NativeMethods.GetForegroundWindow() != target || ModifiersPressed()) return false;
 
         var keys = new[]

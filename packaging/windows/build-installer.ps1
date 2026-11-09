@@ -1,7 +1,7 @@
 param(
     [string]$BinaryDirectory = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'build\windows\app'),
     [string]$CompilerPath = $env:INNO_SETUP_COMPILER,
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.1.2',
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.1.3',
     [switch]$QaBuild
 )
 
