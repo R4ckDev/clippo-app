@@ -36,16 +36,16 @@ public static class PickerCatalog
     public static IReadOnlyList<PickerItem> Symbols => symbols.Value;
 
     public static IReadOnlyList<string> Groups(IReadOnlyList<PickerItem> items) =>
-        new[] { "Todas las categorías" }.Concat(items.Select(item => item.Group).Distinct()).ToArray();
+        new[] { "Todos" }.Concat(items.Select(item => item.Group).Distinct()).ToArray();
 
     public static IReadOnlyList<PickerRow> Rows(IReadOnlyList<PickerItem> items, string? group, string? query)
     {
         var visible = items.Where(item =>
-            (string.IsNullOrEmpty(group) || group == "Todas las categorías" || item.Group == group) &&
+            (string.IsNullOrEmpty(group) || group == "Todos" || item.Group == group) &&
             (string.IsNullOrWhiteSpace(query) || Matches(item, query))).ToArray();
-        var rows = new List<PickerRow>((visible.Length + 6) / 7);
-        for (int i = 0; i < visible.Length; i += 7)
-            rows.Add(new PickerRow { Items = visible.Skip(i).Take(7).ToArray() });
+        var rows = new List<PickerRow>((visible.Length + 4) / 5);
+        for (int i = 0; i < visible.Length; i += 5)
+            rows.Add(new PickerRow { Items = visible.Skip(i).Take(5).ToArray() });
         return rows;
     }
 

@@ -121,9 +121,9 @@ para verlos aquí." TextAlignment="Center" TextWrapping="Wrap" Foreground="{Dyna
                   <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                      <Button Tag="{Binding}" ToolTip="{Binding Name}" Width="41" Height="39" Click="PickerItem_Click">
-                        <Grid Width="28" Height="28">
-                          <emoji:TextBlock Text="{Binding Glyph}" FontSize="21" FontFamily="Segoe UI Emoji" HorizontalAlignment="Center" VerticalAlignment="Center">
+                      <Button Tag="{Binding}" ToolTip="{Binding Name}" Width="60" Height="60" Click="PickerItem_Click">
+                        <Grid Width="48" Height="48">
+                          <emoji:TextBlock Text="{Binding Glyph}" FontSize="40" FontFamily="Segoe UI Emoji" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <emoji:TextBlock.Style>
                               <Style TargetType="{x:Type emoji:TextBlock}">
                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -131,7 +131,7 @@ para verlos aquí." TextAlignment="Center" TextWrapping="Wrap" Foreground="{Dyna
                               </Style>
                             </emoji:TextBlock.Style>
                           </emoji:TextBlock>
-                          <Image Source="{Binding FallbackImage}" Width="26" Height="26" Stretch="Uniform">
+                          <Image Source="{Binding FallbackImage}" Width="44" Height="44" Stretch="Uniform">
                             <Image.Style>
                               <Style TargetType="Image"><Style.Triggers><DataTrigger Binding="{Binding FallbackImage}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style>
                             </Image.Style>

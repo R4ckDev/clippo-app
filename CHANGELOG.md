@@ -3,6 +3,7 @@
 ## 0.1.4 — 2026-11-27
 
 - Emojis a color con el estilo instalado en Windows; imágenes de respaldo para 19 emojis nuevos que esta versión de Windows aún no dibuja.
+- Emojis casi al doble de tamaño, distribuidos en cinco columnas. «Todos» muestra el catálogo completo y cada categoría muestra solo sus emojis.
 - Panel 30 píxeles más alto al abrirse.
 - Miniaturas de imágenes más grandes sin la etiqueta repetitiva «Imagen copiada».
 - Desplazamiento por píxeles para recorrer tarjetas gradualmente.
