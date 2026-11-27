@@ -1,6 +1,6 @@
 # Historial de cambios
 
-## 0.1.4 — en pruebas
+## 0.1.4 — 2026-11-27
 
 - Emojis a color con el estilo instalado en Windows; imágenes de respaldo para 19 emojis nuevos que esta versión de Windows aún no dibuja.
 - Panel 30 píxeles más alto al abrirse.
