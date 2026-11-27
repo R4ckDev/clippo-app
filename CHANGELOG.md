@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 0.1.4 — en pruebas
+
+- Emojis a color con el estilo instalado en Windows; imágenes de respaldo para 19 emojis nuevos que esta versión de Windows aún no dibuja.
+- Panel 30 píxeles más alto al abrirse.
+- Miniaturas de imágenes más grandes sin la etiqueta repetitiva «Imagen copiada».
+- Desplazamiento por píxeles para recorrer tarjetas gradualmente.
+
 ## 0.1.3 — 2026-11-09
 
 - El pegado ya no espera a cifrar y guardar todo el historial al ocultar el panel.

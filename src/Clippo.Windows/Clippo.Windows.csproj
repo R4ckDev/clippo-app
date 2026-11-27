@@ -10,7 +10,7 @@
     <AssemblyName>Clippo</AssemblyName>
     <RootNamespace>Clippo</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>0.1.3</Version>
+    <Version>0.1.4</Version>
     <ApplicationIcon>Assets\Clippo.ico</ApplicationIcon>
     <Product>Clippo</Product>
     <Authors>R4ckDev</Authors>
@@ -21,7 +21,11 @@
   </PropertyGroup>
   <ItemGroup>
     <Resource Include="Assets\Clippo.ico" />
+    <Resource Include="Assets\EmojiFallback\*.png" />
     <EmbeddedResource Include="Assets\emoji-18.tsv" />
     <EmbeddedResource Include="Assets\symbols.tsv" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
   </ItemGroup>
 </Project>

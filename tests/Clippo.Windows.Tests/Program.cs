@@ -159,6 +159,10 @@ tests.Add(("Unicode 18 emoji and symbols load lazily and filter in Spanish", () 
     Assert(PickerCatalog.Rows(PickerCatalog.Emojis, "Todas las categorías", "sonrisa").SelectMany(row => row.Items).Any(item => item.Glyph == "😀"), "Spanish emoji search failed");
     Assert(PickerCatalog.Rows(PickerCatalog.Symbols, "Flechas", "").SelectMany(row => row.Items).All(item => item.Group == "Flechas"), "Symbol category failed");
     Assert(PickerCatalog.Rows(PickerCatalog.Emojis, null, "").All(row => row.Items.Count <= 7), "Virtualized picker row is too wide");
+    var fallback = PickerCatalog.Emojis.Where(item => item.FallbackImage != null).ToArray();
+    Assert(fallback.Length == 19, "New emojis without a Windows glyph need color previews");
+    Assert(fallback.All(item => File.Exists(Path.Combine(Environment.CurrentDirectory, "src", "Clippo.Windows", "Assets", "EmojiFallback",
+        item.FallbackImage!.Split('/').Last()))), "A fallback PNG is missing");
 }));
 
 tests.Add(("Wikimedia GIF parser accepts only HTTPS GIF media from Wikimedia", () =>

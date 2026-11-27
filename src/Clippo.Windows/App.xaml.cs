@@ -161,7 +161,7 @@ public partial class App : Application
         var area = Forms.Screen.FromPoint(cursor).WorkingArea;
         var scale = System.Windows.Media.VisualTreeHelper.GetDpi(Panel);
         Panel.Width = Math.Min(350, Math.Max(330, area.Width / scale.DpiScaleX - 24));
-        Panel.Height = Math.Min(440, Math.Max(400, area.Height / scale.DpiScaleY - 24));
+        Panel.Height = Math.Min(470, Math.Max(420, area.Height / scale.DpiScaleY - 24));
         bool wasVisible = Panel.IsVisible;
         if (!wasVisible)
         {

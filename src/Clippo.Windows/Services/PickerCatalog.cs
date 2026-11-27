@@ -11,6 +11,7 @@ namespace Clippo.Services;
 public sealed class PickerItem
 {
     public string Glyph { get; init; } = "";
+    public string? FallbackImage { get; init; }
     public string Group { get; init; } = "";
     public string Name { get; init; } = "";
     public string EnglishName { get; init; } = "";
@@ -24,6 +25,11 @@ public sealed class PickerRow
 
 public static class PickerCatalog
 {
+    private static readonly HashSet<int> fallbackEmoji = new()
+    {
+        0x1FAEB, 0x1FAF9, 0x1FAFA, 0x1FACC, 0x1FADD,
+        0x1F6D9, 0x1FA8B, 0x1FA8C, 0x1FA8D,
+    };
     private static readonly Lazy<IReadOnlyList<PickerItem>> emojis = new(() => Load("emoji-18.tsv"));
     private static readonly Lazy<IReadOnlyList<PickerItem>> symbols = new(() => Load("symbols.tsv"));
     public static IReadOnlyList<PickerItem> Emojis => emojis.Value;
@@ -64,10 +70,19 @@ public static class PickerCatalog
             if (fields.Length != 5 || fields[0].Length == 0) continue;
             items.Add(new PickerItem
             {
-                Glyph = fields[0], Group = fields[1], Name = fields[2],
+                Glyph = fields[0], FallbackImage = file == "emoji-18.tsv" ? FallbackFor(fields[0]) : null,
+                Group = fields[1], Name = fields[2],
                 EnglishName = fields[3], Keywords = fields[4]
             });
         }
         return items;
+    }
+
+    private static string? FallbackFor(string glyph)
+    {
+        var runes = glyph.EnumerateRunes().ToArray();
+        if (runes.Length == 0 || !fallbackEmoji.Contains(runes[0].Value)) return null;
+        string name = "emoji_u" + string.Join("_", runes.Select(rune => rune.Value.ToString("x"))) + ".png";
+        return "pack://application:,,,/Assets/EmojiFallback/" + name;
     }
 }

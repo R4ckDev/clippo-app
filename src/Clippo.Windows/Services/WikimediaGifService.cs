@@ -27,7 +27,7 @@ public static class WikimediaGifService
     {
         var handler = new HttpClientHandler { AllowAutoRedirect = false, AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate };
         var http = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(20) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("Clippo/0.1.3 (https://github.com/R4ckDev/clippo-app)");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("Clippo/0.1.4 (https://github.com/R4ckDev/clippo-app)");
         return http;
     }
 
