@@ -1,5 +1,10 @@
 # Historial de cambios
 
+## 0.1.5 — 2026-12-07
+
+- La vista del ojo muestra las imágenes hasta el doble de tamaño y se adapta al espacio disponible en pantalla.
+- Nuevo botón debajo del ojo para guardar cada imagen del historial como PNG.
+
 ## 0.1.4 — 2026-11-27
 
 - Emojis a color con el estilo instalado en Windows; imágenes de respaldo para 19 emojis nuevos que esta versión de Windows aún no dibuja.

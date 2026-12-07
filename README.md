@@ -4,14 +4,14 @@
 
 Un portapapeles de código abierto para Windows. Abre tu historial con **Win + V**, busca lo que copias y vuelve a pegarlo desde un panel compacto que sigue el tema de Windows.
 
-**[Instalador para Windows](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.4/Clippo-v0.1.4-setup.exe)** · [Versión portátil](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.4/Clippo-v0.1.4-windows.zip) · [Contribuir](CONTRIBUTING.md)
+**[Instalador para Windows](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.5/Clippo-v0.1.5-setup.exe)** · [Versión portátil](https://github.com/R4ckDev/clippo-app/releases/download/v0.1.5/Clippo-v0.1.5-windows.zip) · [Contribuir](CONTRIBUTING.md)
 
 ## Qué puedes hacer
 
 - Guardar textos, enlaces e imágenes entre reinicios.
 - Buscar por contenido, título, aplicación, carpetas y etiquetas.
 - Organizar favoritos que no caducan.
-- Revisar y editar un elemento antes de pegarlo; ampliar imágenes desde el icono del ojo.
+- Revisar y editar un elemento antes de pegarlo; ampliar imágenes desde el icono del ojo y guardarlas en PNG desde el botón inferior.
 - Elegir entre 3.963 emojis de Unicode 18.0 a color y 221 símbolos.
 - Buscar GIF animados en Wikimedia Commons sin clave API y copiar el archivo para pegarlo.
 - Pegar texto sin formato, cambiar mayúsculas o quitar espacios.
@@ -21,7 +21,7 @@ Las imágenes se buscan por título, dimensiones, carpeta y etiquetas; no incluy
 
 ## Instalar y empezar
 
-1. Ejecuta **Clippo-v0.1.4-setup.exe** y sigue el asistente.
+1. Ejecuta **Clippo-v0.1.5-setup.exe** y sigue el asistente.
 2. Al terminar la instalación, Clippo se inicia en la bandeja del sistema.
 3. Copia texto, un enlace o una imagen y pulsa **Win + V**.
 4. Haz clic en un elemento para pegarlo en la aplicación donde estabas trabajando.

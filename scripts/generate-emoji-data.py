@@ -17,7 +17,7 @@ urls = {
 }
 
 def download(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "Clippo/0.1.4 (https://github.com/R4ckDev/clippo-app)"})
+    request = urllib.request.Request(url, headers={"User-Agent": "Clippo/0.1.5 (https://github.com/R4ckDev/clippo-app)"})
     with urllib.request.urlopen(request, timeout=40) as response:
         return response.read().decode("utf-8-sig")
 

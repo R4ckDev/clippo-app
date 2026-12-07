@@ -442,20 +442,45 @@ public partial class MainWindow : Window
             var bitmap = new BitmapImage();
             bitmap.BeginInit();
             bitmap.CacheOption = BitmapCacheOption.OnLoad;
-            bitmap.DecodePixelWidth = 1200;
+            bitmap.DecodePixelWidth = 2400;
             bitmap.StreamSource = stream;
             bitmap.EndInit();
             bitmap.Freeze();
             var area = System.Windows.Forms.Screen.FromPoint(System.Windows.Forms.Cursor.Position).WorkingArea;
             var dpi = VisualTreeHelper.GetDpi(this);
-            LargeImage.Width = Math.Min(560, Math.Max(220, area.Width / dpi.DpiScaleX - 70));
-            LargeImage.Height = Math.Min(390, Math.Max(160, area.Height / dpi.DpiScaleY - 95));
+            LargeImage.Width = Math.Min(1120, Math.Max(220, area.Width / dpi.DpiScaleX - 70));
+            LargeImage.Height = Math.Min(780, Math.Max(160, area.Height / dpi.DpiScaleY - 95));
             LargeImage.Source = bitmap;
             LargeImageTitle.Text = entry.DisplayTitle;
             LargeImagePopup.IsOpen = true;
         }
         catch (Exception) { ShowStatus("No se pudo ampliar esta imagen."); }
         e.Handled = true;
+    }
+
+    private void SaveImage_Click(object sender, RoutedEventArgs e)
+    {
+        e.Handled = true;
+        if (sender is not Button { DataContext: ClipboardEntry entry } ||
+            entry.Kind != ClipKind.Image || entry.ImageBytes is not { Length: > 0 } bytes) return;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "Guardar imagen",
+            Filter = "Imagen PNG (*.png)|*.png",
+            DefaultExt = ".png",
+            AddExtension = true,
+            FileName = "Clippo-" + entry.CreatedAt.ToLocalTime().ToString("yyyyMMdd-HHmmss") + ".png"
+        };
+        if (dialog.ShowDialog(this) != true) return;
+        try
+        {
+            File.WriteAllBytes(dialog.FileName, bytes);
+            ShowStatus("Imagen guardada como PNG.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            MessageBox.Show(this, "No se pudo guardar la imagen: " + ex.Message, "Clippo", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     public void CloseImagePreview() => LargeImagePopup.IsOpen = false;

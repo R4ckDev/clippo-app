@@ -76,9 +76,14 @@
                   <StackPanel x:Name="CardImage" Visibility="Collapsed" Margin="0,0,24,0">
                     <Grid HorizontalAlignment="Left" ToolTip="{Binding DisplayTitle}">
                       <Image Source="{Binding ImageBytes, Converter={StaticResource ClipImage}}" Height="108" MaxWidth="260" Stretch="Uniform" HorizontalAlignment="Left"/>
-                      <Button HorizontalAlignment="Right" VerticalAlignment="Top" Padding="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource Line}" ToolTip="Ampliar imagen" AutomationProperties.Name="Ampliar imagen" Click="PreviewImage_Click">
-                        <local:SymbolIcon Kind="Eye" Width="15" Height="15"/>
-                      </Button>
+                      <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <Button Padding="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource Line}" ToolTip="Ampliar imagen" AutomationProperties.Name="Ampliar imagen" Click="PreviewImage_Click">
+                          <local:SymbolIcon Kind="Eye" Width="15" Height="15"/>
+                        </Button>
+                        <Button Margin="0,3,0,0" Padding="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource Line}" ToolTip="Guardar imagen PNG" AutomationProperties.Name="Guardar imagen PNG" Click="SaveImage_Click">
+                          <local:SymbolIcon Kind="Save" Width="15" Height="15"/>
+                        </Button>
+                      </StackPanel>
                     </Grid>
                   </StackPanel>
                   <Button HorizontalAlignment="Right" VerticalAlignment="Top" Content="{local:Icon More}" Padding="4,1,2,4" ToolTip="Más opciones" Click="CardMore_Click">
@@ -330,7 +335,7 @@ para verlos aquí." TextAlignment="Center" TextWrapping="Wrap" Foreground="{Dyna
           <TextBlock Text="Vista de imagen" FontWeight="SemiBold" VerticalAlignment="Center"/>
           <Button Content="{local:Icon Close}" HorizontalAlignment="Right" ToolTip="Cerrar vista" Click="CloseImagePreview_Click" Padding="5"/>
         </Grid>
-        <Image x:Name="LargeImage" Width="560" Height="390" Stretch="Uniform" Margin="0,7,0,0"/>
+        <Image x:Name="LargeImage" Width="1120" Height="780" Stretch="Uniform" Margin="0,7,0,0"/>
         <TextBlock x:Name="LargeImageTitle" Foreground="{DynamicResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,7,0,0"/>
       </StackPanel>
     </Border>
